@@ -74,10 +74,11 @@ p { margin: 0; }
 .saturn-stage[data-state="ready"] .saturn-ui { opacity: 1; }
 
 .ui-corner { position: absolute; display: grid; gap: 6px; }
-.ui-tl { top: var(--ui-pad); left: var(--ui-pad); }
-.ui-tr { top: var(--ui-pad); right: var(--ui-pad); text-align: right; }
-.ui-bl { bottom: var(--ui-pad); left: var(--ui-pad); }
-.ui-br { bottom: var(--ui-pad); right: var(--ui-pad); text-align: right; }
+/* env(safe-area-inset-*) menjaga UI dari notch / home indicator di iPhone */
+.ui-tl { top: calc(var(--ui-pad) + env(safe-area-inset-top)); left: calc(var(--ui-pad) + env(safe-area-inset-left)); }
+.ui-tr { top: calc(var(--ui-pad) + env(safe-area-inset-top)); right: calc(var(--ui-pad) + env(safe-area-inset-right)); text-align: right; }
+.ui-bl { bottom: calc(var(--ui-pad) + env(safe-area-inset-bottom)); left: calc(var(--ui-pad) + env(safe-area-inset-left)); }
+.ui-br { bottom: calc(var(--ui-pad) + env(safe-area-inset-bottom)); right: calc(var(--ui-pad) + env(safe-area-inset-right)); text-align: right; }
 
 .ui-kicker {
   display: flex;
