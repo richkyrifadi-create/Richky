@@ -272,43 +272,17 @@
           <p class="font-mono text-xs uppercase tracking-widest mb-4"><span class="text-brand-accent">03</span> / Proyek</p>
           <h2 class="text-4xl sm:text-6xl font-bold uppercase tracking-tighter text-white">Karya <span class="text-stroke">Saya</span></h2>
         </div>
-        <p class="max-w-sm text-sm">Proyek yang sudah saya bangun dan deploy.</p>
+        <p class="max-w-sm text-sm">Proyek pribadi yang saya bangun secara mandiri.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-800 border border-slate-800">
-        <!-- Proyek: TaskMate. Untuk proyek baru, copy blok <article> ini dan ganti salah satu slot "Segera hadir". -->
-        <article class="group flex flex-col overflow-hidden">
-          <a href="https://taskmate.infinityfree.io" target="_blank" rel="noopener" class="block aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
-            <img src="projects/taskmate.jpg" alt="Tampilan dashboard TaskMate" width="1200" height="900" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-          </a>
-          <div class="p-6 lg:p-8 flex flex-col gap-5 flex-1">
-            <div class="flex justify-between items-start gap-4">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/01 · Web App</p>
-                <h3 class="text-2xl font-semibold text-white mt-2">TaskMate</h3>
-              </div>
-            </div>
-            <p class="text-sm leading-relaxed">Aplikasi web untuk mencatat dan mengatur tugas kuliah, lengkap dengan deadline, pengingat, dan dashboard progres agar tidak ada tugas yang terlewat.</p>
-            <div>
-              <p class="font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-2">Kontribusi saya</p>
-              <ul class="text-sm leading-relaxed space-y-1">
-                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Merapikan struktur folder, redesign UI bertema earthy, dan deploy ke InfinityFree</span></li>
-                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Fitur sorting dan paging, serta lupa/reset password</span></li>
-                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Pengingat deadline dan notifikasi browser</span></li>
-                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Perbaikan cache yang menyebabkan error di HP</span></li>
-                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Filter tugas per semester</span></li>
-                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Halaman admin</span></li>
-                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Arsip source code, dokumentasi, dan laporan Word/PDF</span></li>
-              </ul>
-            </div>
-            <ul class="flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
-              <li class="border border-slate-800 px-2.5 py-1">PHP</li><li class="border border-slate-800 px-2.5 py-1">MySQL</li><li class="border border-slate-800 px-2.5 py-1">HTML</li><li class="border border-slate-800 px-2.5 py-1">CSS</li><li class="border border-slate-800 px-2.5 py-1">JavaScript</li>
-            </ul>
-            <div class="mt-auto pt-2 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest">
-              <a href="https://taskmate.infinityfree.io" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-white hover:text-brand-accent transition-colors">Lihat live <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></a>
-              <a href="https://github.com/Hiu-Terbang/TaskMate" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-brand-accent transition-colors">Kode <svg class="icon w-4 h-4"><use href="#i-github"/></svg></a>
-            </div>
+        <!-- Karya mandiri. Untuk menambah proyek, ganti salah satu slot "Segera hadir" dengan blok <article>. -->
+        <div class="group min-h-[22rem] p-8 flex flex-col justify-between overflow-hidden">
+          <span class="font-mono text-xs text-slate-600">/01</span>
+          <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+            <svg class="icon w-8 h-8 text-slate-700 group-hover:text-brand-accent transition-colors mb-6"><use href="#i-plus"/></svg>
+            <p class="font-mono text-xs uppercase tracking-widest text-slate-500">Segera hadir</p>
           </div>
-        </article>
+        </div>
         <div class="group min-h-[22rem] p-8 flex flex-col justify-between overflow-hidden">
           <span class="font-mono text-xs text-slate-600">/02</span>
           <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
@@ -339,6 +313,40 @@
       </div>
       <!-- Tugas dikelompokkan per project. Klik project untuk membuka semua tugasnya. Untuk menambah tugas: copy satu blok <a> di dalam project. -->
       <div class="flex flex-col gap-6">
+        <!-- TaskMate: project kelompok (web app) -->
+        <article class="group flex flex-col md:flex-row overflow-hidden bg-brand-dark border border-slate-800">
+          <a href="https://taskmate.infinityfree.io" target="_blank" rel="noopener" class="block md:w-2/5 flex-none aspect-[4/3] md:aspect-auto overflow-hidden border-b md:border-b-0 md:border-r border-slate-800 bg-white/5">
+            <img src="projects/taskmate.jpg" alt="Tampilan dashboard TaskMate" width="1200" height="900" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+          </a>
+          <div class="p-6 lg:p-8 flex flex-col gap-5 flex-1">
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Web App · Project Kelompok</p>
+                <h3 class="text-2xl font-semibold text-white mt-2">TaskMate</h3>
+              </div>
+            </div>
+            <p class="text-sm leading-relaxed">Aplikasi web untuk mencatat dan mengatur tugas kuliah, lengkap dengan deadline, pengingat, dan dashboard progres agar tidak ada tugas yang terlewat.</p>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-2">Kontribusi saya</p>
+              <ul class="text-sm leading-relaxed space-y-1">
+                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Merapikan struktur folder, redesign UI bertema earthy, dan deploy ke InfinityFree</span></li>
+                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Fitur sorting dan paging, serta lupa/reset password</span></li>
+                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Pengingat deadline dan notifikasi browser</span></li>
+                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Perbaikan cache yang menyebabkan error di HP</span></li>
+                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Filter tugas per semester</span></li>
+                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Halaman admin</span></li>
+                <li class="flex gap-2"><span class="text-brand-accent">—</span><span>Arsip source code, dokumentasi, dan laporan Word/PDF</span></li>
+              </ul>
+            </div>
+            <ul class="flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
+              <li class="border border-slate-800 px-2.5 py-1">PHP</li><li class="border border-slate-800 px-2.5 py-1">MySQL</li><li class="border border-slate-800 px-2.5 py-1">HTML</li><li class="border border-slate-800 px-2.5 py-1">CSS</li><li class="border border-slate-800 px-2.5 py-1">JavaScript</li>
+            </ul>
+            <div class="mt-auto pt-2 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest">
+              <a href="https://taskmate.infinityfree.io" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-white hover:text-brand-accent transition-colors">Lihat live <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></a>
+              <a href="https://github.com/Hiu-Terbang/TaskMate" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-brand-accent transition-colors">Kode <svg class="icon w-4 h-4"><use href="#i-github"/></svg></a>
+            </div>
+          </div>
+        </article>
         <details class="group/p border border-slate-800 bg-slate-800">
           <summary class="list-none cursor-pointer bg-brand-dark hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row [&::-webkit-details-marker]:hidden">
             <div class="sm:w-72 aspect-[16/9] sm:aspect-auto sm:h-48 overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5 flex-none">
