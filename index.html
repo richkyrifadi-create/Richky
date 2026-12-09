@@ -27,8 +27,29 @@
   .icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
+<link rel="stylesheet" href="intro.css">
 </head>
 <body class="bg-brand-dark text-slate-400 font-sans antialiased selection:bg-brand-accent selection:text-brand-dark">
+
+<!-- ===== Opening "Big Bang" (taruh tepat setelah <body>) ===== -->
+<div id="intro" class="intro" aria-label="Animasi pembuka">
+  <canvas class="intro__canvas" aria-hidden="true"></canvas>
+  <p class="intro__tagline">Mahasiswa IT · Belajar Cybersecurity</p>
+  <button type="button" class="intro__skip">Skip &gt;</button>
+</div>
+<script>
+  /* Cek cepat: kalau sudah pernah dilihat di sesi ini atau user minta gerakan minimal, langsung buang overlay */
+  (function () {
+    var el = document.getElementById('intro');
+    var lihat = false;
+    try { lihat = !window.INTRO_SELALU_TAMPIL && sessionStorage.getItem('introBigBangDilihat') === '1'; } catch (e) {}
+    if (lihat || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) el.remove();
+    else document.body.classList.add('intro-lock');
+  })();
+</script>
+<noscript><style>#intro{display:none}</style></noscript>
+<!-- ===== Akhir opening ===== -->
+
 
 <!-- Lucide icons (inline, tanpa request tambahan) -->
 <svg width="0" height="0" class="absolute" aria-hidden="true">
@@ -500,5 +521,6 @@
 <script>
   !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.34/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head||document.body).appendChild(i)}}();
 </script>
+<script src="intro.js" defer></script>
 </body>
 </html>
