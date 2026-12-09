@@ -1,0 +1,48 @@
+/* cinematic.css — tambahan UI Phase 3 di atas css/saturn-scene.css */
+
+/* Kabut atmosfer Titan: lapisan 2D yang dikendalikan timeline (opacity) */
+.cine-haze {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(120% 90% at 50% 55%, rgba(214, 160, 104, 0.95), rgba(150, 98, 56, 1) 70%),
+    #8A5A33;
+  will-change: opacity;
+}
+
+/* Letterbox tipis -> nuansa film (hanya di layar lebar) */
+.cine-letterbox { position: absolute; inset: 0; pointer-events: none; }
+@media (min-aspect-ratio: 16/10) {
+  .cine-letterbox::before, .cine-letterbox::after {
+    content: ''; position: absolute; left: 0; right: 0; height: 5.5vh; background: #03060B;
+  }
+  .cine-letterbox::before { top: 0; }
+  .cine-letterbox::after { bottom: 0; }
+}
+
+.cine-progress i { width: 16px; }
+
+/* Kontrol uji (prototype) */
+.cine-test {
+  position: absolute; right: calc(var(--ui-pad) + env(safe-area-inset-right)); bottom: calc(var(--ui-pad) + env(safe-area-inset-bottom));
+  display: grid; gap: 8px; padding: 10px 12px; z-index: 5;
+  background: rgba(3, 6, 11, 0.62); border: 1px solid rgba(232, 234, 240, 0.12);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .6s ease .8s;
+}
+.saturn-stage[data-state="ready"] .cine-test { opacity: 1; }
+.cine-test__label { font: 500 9.5px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(232,234,240,.45); }
+.cine-test__row { display: flex; align-items: center; gap: 8px; }
+.cine-test button {
+  font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--soft-white); background: transparent; border: 1px solid rgba(232,234,240,.22);
+  min-width: 72px; min-height: 36px; padding: 0 12px; cursor: pointer; border-radius: 2px;
+}
+.cine-test button:hover { border-color: var(--saturn-gold); color: var(--saturn-gold); }
+.cine-test button:focus-visible, .cine-test input:focus-visible { outline: 2px solid var(--saturn-gold); outline-offset: 2px; }
+.cine-test input[type="range"] { width: clamp(120px, 22vw, 260px); accent-color: var(--saturn-gold); }
+.cine-test__clock { font: 11px var(--font-mono); color: rgba(232,234,240,.7); min-width: 44px; text-align: right; }
+
+@media (max-width: 640px) {
+  .cine-test { left: calc(var(--ui-pad) + env(safe-area-inset-left)); right: calc(var(--ui-pad) + env(safe-area-inset-right)); bottom: calc(var(--ui-pad) + 46px + env(safe-area-inset-bottom)); }
+  .cine-test input[type="range"] { flex: 1; width: auto; }
+}
