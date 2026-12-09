@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saturn System — Prototype Phase 1 · Richky Rifadi</title>
+<meta name="description" content="Prototype scene 3D sistem Saturnus untuk opening portfolio Richky Rifadi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03060B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/saturn-scene.css">
+<!-- Three.js di-vendor (tanpa CDN) supaya stabil & versi terkunci -->
+<script type="importmap">
+  { "imports": { "three": "./js/vendor/three.module.min.js" } }
+</script>
+</head>
+<body class="saturn-page">
+
+<main class="saturn-stage" id="stage" data-state="loading">
+  <!-- Lapisan 3D: canvas Three.js dimasukkan ke sini -->
+  <div class="saturn-gl" id="gl"></div>
+
+  <!-- Lapisan 2D: vignette & UI (tidak menangkap klik) -->
+  <div class="saturn-vignette" aria-hidden="true"></div>
+
+  <div class="saturn-ui">
+    <header class="ui-corner ui-tl">
+      <p class="ui-kicker"><span class="ui-dot" aria-hidden="true"></span>Saturn System</p>
+      <p class="ui-sub">9,58 AU dari Matahari</p>
+    </header>
+
+    <div class="ui-corner ui-tr" aria-hidden="true">
+      <p class="ui-mono">Saturnus · Ø 116.460 km</p>
+      <p class="ui-mono ui-dim">Cincin · Ø ± 280.000 km</p>
+    </div>
+
+    <div class="ui-label ui-label--titan" id="titanLabel" aria-hidden="true">
+      <span class="ui-label__inner">
+        <span class="ui-label__text">
+          <span class="ui-label__name">Titan</span>
+          <span class="ui-label__meta">Ø 5.150 km</span>
+        </span>
+        <span class="ui-label__line"></span>
+      </span>
+    </div>
+
+    <footer class="ui-corner ui-bl">
+      <p class="ui-mono ui-scene"><span class="ui-scene__num">01</span> / 04 &nbsp;·&nbsp; Approach</p>
+      <div class="ui-progress" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i></div>
+    </footer>
+
+    <div class="ui-corner ui-br" aria-hidden="true">
+      <p class="ui-mono">Richky Rifadi</p>
+      <p class="ui-mono ui-dim">Prototype · Phase 1</p>
+    </div>
+  </div>
+
+  <div class="saturn-loader" aria-live="polite">
+    <span class="saturn-loader__bar"></span>
+    <span class="ui-mono">Memuat sistem Saturnus</span>
+  </div>
+
+  <!-- Fallback jika WebGL / JavaScript tidak tersedia -->
+  <div class="saturn-fallback">
+    <img src="assets/saturn-fallback.jpg" alt="Saturnus dengan cincinnya dan Titan di kejauhan" loading="lazy">
+    <p class="ui-mono">Browser ini tidak mendukung WebGL — menampilkan gambar statis.</p>
+  </div>
+  <noscript><style>.saturn-fallback{display:flex}.saturn-loader{display:none}</style></noscript>
+</main>
+
+<script type="module">
+  import { SaturnScene, isWebGLAvailable } from './js/saturn-scene.js';
+
+  const stage = document.getElementById('stage');
+  const label = document.getElementById('titanLabel');
+
+  async function boot() {
+    if (!isWebGLAvailable()) { stage.dataset.state = 'fallback'; return; }
+    try {
+      const scene = new SaturnScene(document.getElementById('gl'));
+      await scene.init();
+
+      // Label Titan mengikuti posisi Titan di layar (update hanya saat berubah)
+      const p = { x: 0, y: 0, r: 0, visible: false };
+      let last = '';
+      scene.onFrame(() => {
+        scene.projectObject(scene.titan.object, scene.titan.radius, p);
+        const key = `${p.x | 0},${p.y | 0},${p.r | 0}`;
+        if (key === last) return;
+        last = key;
+        label.style.transform = `translate3d(${p.x - p.r * 0.75}px, ${p.y - p.r * 0.75}px, 0)`;
+      });
+
+      scene.start();
+      if (scene.reducedMotion) scene.renderOnce();
+      requestAnimationFrame(() => { stage.dataset.state = 'ready'; });
+      window.saturnScene = scene; // untuk debugging di console
+    } catch (err) {
+      console.error('[SaturnScene] gagal inisialisasi:', err);
+      stage.dataset.state = 'fallback';
+    }
+  }
+  boot();
+</script>
+</body>
+</html>

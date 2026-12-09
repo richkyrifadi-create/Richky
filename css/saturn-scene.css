@@ -1,0 +1,217 @@
+/* ==========================================================================
+   saturn-scene.css — Lapisan 2D untuk prototype Saturnus (Phase 1)
+   Latar gradient, vignette, UI minimal, loader, dan fallback.
+   ========================================================================== */
+
+:root {
+  --deep-navy: #080D18;
+  --space-black: #03060B;
+  --dark-blue: #111B2C;
+  --saturn-gold: #C8A46B;
+  --atmo-orange: #C9824D;
+  --soft-white: #E8EAF0;
+
+  --ui-pad: clamp(18px, 3.2vw, 40px);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--space-black);
+  color: var(--soft-white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;            /* tidak ada horizontal / vertical overflow */
+}
+
+p { margin: 0; }
+
+/* ---- Stage ------------------------------------------------------------ */
+.saturn-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  /* Latar ruang angkasa: gelap dengan sedikit cahaya biru di arah matahari */
+  background:
+    radial-gradient(120% 90% at 12% 18%, rgba(17, 27, 44, 0.9) 0%, rgba(8, 13, 24, 0.6) 38%, transparent 70%),
+    radial-gradient(140% 120% at 70% 60%, var(--deep-navy) 0%, var(--space-black) 72%);
+}
+
+.saturn-gl,
+.saturn-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.saturn-gl { opacity: 0; transition: opacity 1.6s ease; }
+.saturn-stage[data-state="ready"] .saturn-gl { opacity: 1; }
+
+/* Vignette sinematik + film grain super halus via gradient */
+.saturn-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(130% 100% at 50% 50%, transparent 55%, rgba(3, 6, 11, 0.55) 100%),
+    linear-gradient(to bottom, rgba(3, 6, 11, 0.35), transparent 18%, transparent 82%, rgba(3, 6, 11, 0.45));
+}
+
+/* ---- UI --------------------------------------------------------------- */
+.saturn-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease 0.6s;
+}
+.saturn-stage[data-state="ready"] .saturn-ui { opacity: 1; }
+
+.ui-corner { position: absolute; display: grid; gap: 6px; }
+.ui-tl { top: var(--ui-pad); left: var(--ui-pad); }
+.ui-tr { top: var(--ui-pad); right: var(--ui-pad); text-align: right; }
+.ui-bl { bottom: var(--ui-pad); left: var(--ui-pad); }
+.ui-br { bottom: var(--ui-pad); right: var(--ui-pad); text-align: right; }
+
+.ui-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--soft-white);
+}
+.ui-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--saturn-gold);
+  box-shadow: 0 0 10px rgba(200, 164, 107, 0.6);
+}
+.ui-sub {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(232, 234, 240, 0.55);
+  padding-left: 16px;
+}
+
+.ui-mono {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 234, 240, 0.62);
+}
+.ui-dim { color: rgba(232, 234, 240, 0.35); }
+.ui-scene__num { color: var(--saturn-gold); }
+
+.ui-progress { display: flex; gap: 6px; }
+.ui-progress i {
+  display: block;
+  width: 22px; height: 2px;
+  background: rgba(232, 234, 240, 0.16);
+}
+.ui-progress i.is-active { background: var(--saturn-gold); }
+
+/* Label Titan: titik jangkar di tepi kiri-atas Titan, teks di kirinya */
+.ui-label {
+  position: absolute;
+  left: 0; top: 0;
+  will-change: transform;
+}
+.ui-label__inner {
+  position: absolute;
+  right: 0; top: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ui-label__line {
+  position: relative;
+  width: clamp(28px, 4vw, 56px);
+  height: 1px;
+  background: linear-gradient(to right, rgba(201, 130, 77, 0.0), rgba(201, 130, 77, 0.7));
+}
+.ui-label__line::after {
+  content: '';
+  position: absolute;
+  right: -3px; top: -2px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 130, 77, 0.9);
+}
+.ui-label__text { display: grid; gap: 3px; text-align: right; white-space: nowrap; }
+.ui-label__name {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--soft-white);
+}
+.ui-label__meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(232, 234, 240, 0.45);
+}
+
+/* ---- Loader ----------------------------------------------------------- */
+.saturn-loader {
+  position: absolute;
+  left: 50%; bottom: 18%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  transition: opacity 0.8s ease;
+}
+.saturn-loader__bar {
+  width: 120px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--saturn-gold), transparent);
+  background-size: 200% 100%;
+  animation: loader-sweep 1.6s ease-in-out infinite;
+}
+@keyframes loader-sweep { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.saturn-stage:not([data-state="loading"]) .saturn-loader { opacity: 0; pointer-events: none; }
+
+/* ---- Fallback (tanpa WebGL) ------------------------------------------- */
+.saturn-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--ui-pad);
+}
+.saturn-fallback img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.saturn-stage[data-state="fallback"] .saturn-fallback { display: flex; }
+.saturn-stage[data-state="fallback"] .saturn-ui { opacity: 1; }
+.saturn-stage[data-state="fallback"] .ui-label { display: none; }
+
+/* ---- Mobile ----------------------------------------------------------- */
+@media (max-width: 640px) {
+  .ui-tr { display: none; }
+  .ui-br .ui-mono:first-child { display: none; }
+  .ui-kicker { font-size: 11px; letter-spacing: 0.26em; }
+  .ui-label__name { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saturn-gl, .saturn-ui, .saturn-loader { transition: none; }
+  .saturn-loader__bar { animation: none; }
+}
