@@ -337,104 +337,138 @@
         </div>
         <p class="max-w-sm text-sm">Hasil tugas kuliah saya di Pradita University.</p>
       </div>
-      <!-- Untuk menambah tugas: copy satu blok <a> di bawah dan ganti link, gambar, dan teksnya. -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-800 border border-slate-800">
-          <a href="https://youtu.be/R9ZSPjpmQzI" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
-            <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
-              <img src="tugas/k5-videografis.jpg" alt="Thumbnail Video Grafis" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+      <!-- Tugas dikelompokkan per project. Klik project untuk membuka semua tugasnya. Untuk menambah tugas: copy satu blok <a> di dalam project. -->
+      <div class="flex flex-col gap-6">
+        <details class="group/p border border-slate-800 bg-slate-800">
+          <summary class="list-none cursor-pointer bg-brand-dark hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row [&::-webkit-details-marker]:hidden">
+            <div class="sm:w-72 aspect-[16/9] sm:aspect-auto sm:h-48 overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5 flex-none">
+              <img src="tugas/k5-videografis.jpg" alt="Sampul Project Kewarganegaraan" loading="lazy" class="w-full h-full object-cover ">
             </div>
-            <div class="p-6 flex flex-col gap-3 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/01 · Video · Kelompok 5</p>
-              <h4 class="text-xl font-semibold text-white">Video Grafis</h4>
-              <p class="text-sm leading-relaxed">Video grafis "Wajah-Wajah Baru Memperkuat Garuda".</p>
-              <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Pengarah Konten &amp; Produksi</span></p>
-              <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Tonton <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+            <div class="p-6 lg:p-8 flex flex-1 items-center justify-between gap-6">
+              <div class="flex flex-col gap-2">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Kelompok 5 · 4 tugas</p>
+                <h3 class="text-2xl sm:text-3xl font-semibold text-white">Project Kewarganegaraan</h3>
+                <p class="text-sm">Video grafis, proposal, podcast, dan laporan.</p>
+              </div>
+              <span class="flex-none inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white"><span class="group-open/p:hidden">Lihat</span><span class="hidden group-open/p:inline">Tutup</span><svg class="icon w-4 h-4 transition-transform group-open/p:rotate-180"><use href="#i-arrow-down"/></svg></span>
             </div>
-          </a>
-          <a href="https://1drv.ms/w/c/0b31226f9ca4c1c5/IQDf8UMEDKZySoBWK9zyjdOmAVxo48jaPW6_IBvaApAJK8A?e=o2iY2Y" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
-            <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
-              <img src="tugas/k5-proposal.jpg" alt="Thumbnail Proposal" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          </summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px border-t border-slate-800">
+            <a href="https://youtu.be/R9ZSPjpmQzI" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
+              <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
+                <img src="tugas/k5-videografis.jpg" alt="Thumbnail Video Grafis" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/01 · Video · Kelompok 5</p>
+                <h4 class="text-xl font-semibold text-white">Video Grafis</h4>
+                <p class="text-sm leading-relaxed">Video grafis "Wajah-Wajah Baru Memperkuat Garuda".</p>
+                <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Pengarah Konten &amp; Produksi</span></p>
+                <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Tonton <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+              </div>
+            </a>
+            <a href="https://1drv.ms/w/c/0b31226f9ca4c1c5/IQDf8UMEDKZySoBWK9zyjdOmAVxo48jaPW6_IBvaApAJK8A?e=o2iY2Y" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
+              <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
+                <img src="tugas/k5-proposal.jpg" alt="Thumbnail Proposal" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/02 · Dokumen · Kelompok 5</p>
+                <h4 class="text-xl font-semibold text-white">Proposal</h4>
+                <p class="text-sm leading-relaxed">Proposal "Pandangan Mahasiswa Pradita University Terhadap Squad Timnas Tahun 2025/2026".</p>
+                <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Penanggung jawab &amp; penyusun (dibantu AI)</span></p>
+                <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Baca <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+              </div>
+            </a>
+            <a href="https://youtu.be/YhHgt0KRRTo" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
+              <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
+                <img src="tugas/k5-podcast.jpg" alt="Thumbnail Podcast" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/03 · Video · Kelompok 5</p>
+                <h4 class="text-xl font-semibold text-white">Podcast</h4>
+                <p class="text-sm leading-relaxed">Podcast "Lokal vs Naturalisasi".</p>
+                <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Ikut menyusun pertanyaan podcast</span></p>
+                <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Tonton <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+              </div>
+            </a>
+            <a href="https://1drv.ms/w/c/0b31226f9ca4c1c5/IQBiU4m5uSyLRqDDqPk2TdDjAWU2KoY60KmuqK0YS3AvBlk?e=Wn23Ua" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
+              <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
+                <img src="tugas/k5-laporan.jpg" alt="Thumbnail Laporan" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/04 · Dokumen · Kelompok 5</p>
+                <h4 class="text-xl font-semibold text-white">Laporan</h4>
+                <p class="text-sm leading-relaxed">Laporan penelitian Kewarganegaraan Kelompok 5.</p>
+                <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Penanggung jawab &amp; penyusun (dibantu AI)</span></p>
+                <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Baca <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+              </div>
+            </a>
+          </div>
+        </details>
+        <details class="group/p border border-slate-800 bg-slate-800">
+          <summary class="list-none cursor-pointer bg-brand-dark hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row [&::-webkit-details-marker]:hidden">
+            <div class="sm:w-72 aspect-[16/9] sm:aspect-auto sm:h-48 overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5 flex-none">
+              <img src="tugas/k1-proposal.jpg" alt="Sampul Project Pancasila" loading="lazy" class="w-full h-full object-cover object-top">
             </div>
-            <div class="p-6 flex flex-col gap-3 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/02 · Dokumen · Kelompok 5</p>
-              <h4 class="text-xl font-semibold text-white">Proposal</h4>
-              <p class="text-sm leading-relaxed">Proposal "Pandangan Mahasiswa Pradita University Terhadap Squad Timnas Tahun 2025/2026".</p>
-              <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Penanggung jawab &amp; penyusun (dibantu AI)</span></p>
-              <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Baca <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+            <div class="p-6 lg:p-8 flex flex-1 items-center justify-between gap-6">
+              <div class="flex flex-col gap-2">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Kelompok 1 · 4 tugas</p>
+                <h3 class="text-2xl sm:text-3xl font-semibold text-white">Project Pancasila</h3>
+                <p class="text-sm">Video grafis, proposal, podcast, dan laporan.</p>
+              </div>
+              <span class="flex-none inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white"><span class="group-open/p:hidden">Lihat</span><span class="hidden group-open/p:inline">Tutup</span><svg class="icon w-4 h-4 transition-transform group-open/p:rotate-180"><use href="#i-arrow-down"/></svg></span>
             </div>
-          </a>
-          <a href="https://youtu.be/YhHgt0KRRTo" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
-            <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
-              <img src="tugas/k5-podcast.jpg" alt="Thumbnail Podcast" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-            </div>
-            <div class="p-6 flex flex-col gap-3 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/03 · Video · Kelompok 5</p>
-              <h4 class="text-xl font-semibold text-white">Podcast</h4>
-              <p class="text-sm leading-relaxed">Podcast "Lokal vs Naturalisasi".</p>
-              <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Ikut menyusun pertanyaan podcast</span></p>
-              <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Tonton <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
-            </div>
-          </a>
-          <a href="https://1drv.ms/w/c/0b31226f9ca4c1c5/IQBiU4m5uSyLRqDDqPk2TdDjAWU2KoY60KmuqK0YS3AvBlk?e=Wn23Ua" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
-            <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
-              <img src="tugas/k5-laporan.jpg" alt="Thumbnail Laporan" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-            </div>
-            <div class="p-6 flex flex-col gap-3 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/04 · Dokumen · Kelompok 5</p>
-              <h4 class="text-xl font-semibold text-white">Laporan</h4>
-              <p class="text-sm leading-relaxed">Laporan penelitian Kewarganegaraan Kelompok 5.</p>
-              <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Penanggung jawab &amp; penyusun (dibantu AI)</span></p>
-              <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Baca <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
-            </div>
-          </a>
-          <a href="https://youtu.be/8YlCTNnXvmo" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
-            <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
-              <img src="https://i.ytimg.com/vi/8YlCTNnXvmo/hqdefault.jpg" alt="Thumbnail Video Grafis" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-            </div>
-            <div class="p-6 flex flex-col gap-3 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/05 · Video</p>
-              <h4 class="text-xl font-semibold text-white">Video Grafis</h4>
-              <p class="text-sm leading-relaxed">Tugas video grafis.</p>
-              <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Mencari bahan untuk editing video</span></p>
-              <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Tonton <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
-            </div>
-          </a>
-          <a href="https://docs.google.com/document/d/1voLEToNH2dCAJN5sCqPf_BqeminJ-ipeiM6zn1HxtJo/edit?usp=sharing" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
-            <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
-              <img src="tugas/k1-proposal.jpg" alt="Halaman depan Proposal Pancasila Kelompok 1" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-            </div>
-            <div class="p-6 flex flex-col gap-3 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/06 · Dokumen · Kelompok 1</p>
-              <h4 class="text-xl font-semibold text-white">Proposal</h4>
-              <p class="text-sm leading-relaxed">Proposal Pancasila "Cyberbullying dalam Interaksi Netizen di Media Sosial: Analisis Berdasarkan Nilai Kemanusiaan Pancasila".</p>
-              <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Membantu menyusun proposal</span></p>
-              <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Baca <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
-            </div>
-          </a>
-          <a href="https://youtu.be/JgMxxeNx0yQ" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
-            <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
-              <img src="https://i.ytimg.com/vi/JgMxxeNx0yQ/hqdefault.jpg" alt="Thumbnail Podcast" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-            </div>
-            <div class="p-6 flex flex-col gap-3 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/07 · Video</p>
-              <h4 class="text-xl font-semibold text-white">Podcast</h4>
-              <p class="text-sm leading-relaxed">Tugas podcast.</p>
-              <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Editing video podcast</span></p>
-              <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Tonton <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
-            </div>
-          </a>
-          <a href="https://1drv.ms/w/c/0b31226f9ca4c1c5/IQAdIeOy3SnmSbrgHruiHDE5AXmf9UhW-HqZfLeDSk5D6nw?e=Z05hNr" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
-            <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
-              <img src="tugas/k1-laporan.jpg" alt="Halaman depan Laporan Kelompok 1" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-            </div>
-            <div class="p-6 flex flex-col gap-3 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/08 · Dokumen · Kelompok 1</p>
-              <h4 class="text-xl font-semibold text-white">Laporan</h4>
-              <p class="text-sm leading-relaxed">Laporan Kelompok 1.</p>
-              <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Membantu menyusun laporan</span></p>
-              <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Baca <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
-            </div>
-          </a>
+          </summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px border-t border-slate-800">
+            <a href="https://youtu.be/8YlCTNnXvmo" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
+              <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
+                <img src="https://i.ytimg.com/vi/8YlCTNnXvmo/hqdefault.jpg" alt="Thumbnail Video Grafis" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/01 · Video · Kelompok 1</p>
+                <h4 class="text-xl font-semibold text-white">Video Grafis</h4>
+                <p class="text-sm leading-relaxed">Tugas video grafis.</p>
+                <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Mencari bahan untuk editing video</span></p>
+                <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Tonton <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+              </div>
+            </a>
+            <a href="https://docs.google.com/document/d/1voLEToNH2dCAJN5sCqPf_BqeminJ-ipeiM6zn1HxtJo/edit?usp=sharing" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
+              <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
+                <img src="tugas/k1-proposal.jpg" alt="Halaman depan Proposal Pancasila Kelompok 1" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/02 · Dokumen · Kelompok 1</p>
+                <h4 class="text-xl font-semibold text-white">Proposal</h4>
+                <p class="text-sm leading-relaxed">Proposal Pancasila "Cyberbullying dalam Interaksi Netizen di Media Sosial: Analisis Berdasarkan Nilai Kemanusiaan Pancasila".</p>
+                <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Membantu menyusun proposal</span></p>
+                <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Baca <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+              </div>
+            </a>
+            <a href="https://youtu.be/JgMxxeNx0yQ" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
+              <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
+                <img src="https://i.ytimg.com/vi/JgMxxeNx0yQ/hqdefault.jpg" alt="Thumbnail Podcast" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/03 · Video · Kelompok 1</p>
+                <h4 class="text-xl font-semibold text-white">Podcast</h4>
+                <p class="text-sm leading-relaxed">Tugas podcast.</p>
+                <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Editing video podcast</span></p>
+                <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Tonton <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+              </div>
+            </a>
+            <a href="https://1drv.ms/w/c/0b31226f9ca4c1c5/IQAdIeOy3SnmSbrgHruiHDE5AXmf9UhW-HqZfLeDSk5D6nw?e=Z05hNr" target="_blank" rel="noopener" class="group bg-brand-dark flex flex-col hover:bg-white/[0.03] transition-colors">
+              <div class="aspect-[4/3] overflow-hidden border-b border-slate-800 bg-white/5">
+                <img src="tugas/k1-laporan.jpg" alt="Halaman depan Laporan Kelompok 1" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/04 · Dokumen · Kelompok 1</p>
+                <h4 class="text-xl font-semibold text-white">Laporan</h4>
+                <p class="text-sm leading-relaxed">Laporan Kelompok 1.</p>
+                <p class="text-sm leading-relaxed"><span class="block font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-1">Jobdesk saya</span><span class="text-white">Membantu menyusun laporan</span></p>
+                <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-white group-hover:text-brand-accent transition-colors">Baca <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></span>
+              </div>
+            </a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
