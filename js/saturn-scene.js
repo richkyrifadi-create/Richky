@@ -62,6 +62,7 @@ export class SaturnScene {
     this.elapsed = 0;
     this._raf = 0;
     this._lastTime = 0;
+    this.minFrameMs = 0;           // 0 = ikut refresh rate layar
     this._listeners = [];
     this._needsResize = true;
   }
@@ -213,9 +214,11 @@ export class SaturnScene {
 
   _loop = (now) => {
     this._raf = requestAnimationFrame(this._loop);
+    // Phase 5: batas FPS opsional (mis. 30 fps saat hero diam) -> hemat GPU/baterai
+    if (this.minFrameMs && now - this._lastTime < this.minFrameMs - 1) return;
     const dt = Math.min((now - this._lastTime) / 1000, 0.1); // batasi lonjakan
     this._lastTime = now;
-    this.monitor.tick(dt);
+    if (!this.minFrameMs) this.monitor.tick(dt);   // saat dibatasi, frame "lambat" memang disengaja
     this._step(dt);
   };
 

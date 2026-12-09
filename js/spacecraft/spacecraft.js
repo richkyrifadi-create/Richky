@@ -30,9 +30,9 @@ export const DETAIL_LEVELS = {
   low: { radial: 32, profileSamples: 48 },
 };
 
-export function createSpacecraft({ detail = 'high', texturePath = 'assets/textures/spacecraft/', anisotropy = 4 } = {}) {
+export function createSpacecraft({ detail = 'high', texturePath = 'assets/textures/spacecraft/', anisotropy = 4, onProgress } = {}) {
   const q = DETAIL_LEVELS[detail] || DETAIL_LEVELS.high;
-  const { materials, textures, ready } = createShipMaterials({ texturePath, anisotropy });
+  const { materials, textures, ready } = createShipMaterials({ texturePath, anisotropy, onProgress });
 
   const root = new THREE.Group();
   root.name = 'Spacecraft';

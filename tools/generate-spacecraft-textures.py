@@ -48,12 +48,23 @@ def height_to_normal(hgt, strength):
     return ((n * 0.5 + 0.5) * 255 + 0.5).astype(np.uint8)
 
 
+# Phase 5: tekstur besar disimpan sebagai JPG (jauh lebih kecil, kualitas tetap)
+JPG = {"hull-albedo.png", "hull-rough.png", "tiles-albedo.png", "foil-normal.png"}
+
+
+def _save(img, name):
+    if name in JPG:
+        img.save(os.path.join(OUT, name.replace(".png", ".jpg")), quality=88, optimize=True)
+    else:
+        img.save(os.path.join(OUT, name), optimize=True)
+
+
 def save_gray(a, name):
-    Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8), mode="L").save(os.path.join(OUT, name), optimize=True)
+    _save(Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8), mode="L"), name)
 
 
 def save_rgb(a, name):
-    Image.fromarray(a, mode="RGB").save(os.path.join(OUT, name), optimize=True)
+    _save(Image.fromarray(a, mode="RGB"), name)
 
 
 def panel_layout(S, cols, rows):

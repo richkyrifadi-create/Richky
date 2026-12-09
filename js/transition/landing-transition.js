@@ -55,26 +55,39 @@ export function heroTracks(tl, s) {
  */
 export function createLandingTransition({ root, hero, captionNum, captionName }) {
   const groups = REVEAL.map(([key, t]) => ({ els: [...document.querySelectorAll(`[data-reveal="${key}"]`)], t }));
+  // konten di bawah hero tidak boleh terfokus (Tab) selama opening -> halaman tidak "loncat"
+  const lockables = [...document.querySelectorAll('#home > section:not(#hero), footer, #backToTop, .skip-link')];
   let lastScene = -1;
   let finished = false;
+  let skipping = false;
+  let locked = null;
   const doneFns = [];
+
+  function setLocked(on) {
+    if (on === locked) return;
+    locked = on;
+    root.classList.toggle('intro-lock', on);
+    for (const el of lockables) el.inert = on;
+  }
 
   function apply(time) {
     for (const g of groups) for (const el of g.els) el.classList.toggle('is-in', time >= g.t);
     hero.classList.toggle('is-cinema', time < HERO_START);
     hero.classList.toggle('is-revealed', time >= HERO_START);
-    if (root.classList.contains('intro')) root.classList.toggle('intro-lock', time < UNLOCK_AT);
+    if (root.classList.contains('intro')) setLocked(time < UNLOCK_AT);
     if (time >= HERO_END && !finished) {
       finished = true;
-      root.classList.remove('intro-lock');
+      setLocked(false);
       hero.setAttribute('aria-busy', 'false');
       doneFns.forEach((fn) => fn());
     }
   }
+  if (root.classList.contains('intro')) setLocked(true);
 
   return {
     /** dipanggil dari onUpdate cinematic tiap frame selama timeline berjalan */
     update({ time, scene }) {
+      if (skipping) return;                 // skip sedang berjalan: abaikan frame lama
       apply(time);
       if (scene && scene.index !== lastScene && captionNum) {
         lastScene = scene.index;
@@ -84,13 +97,38 @@ export function createLandingTransition({ root, hero, captionNum, captionName })
     },
     /** langsung ke kondisi akhir (reduced motion, deep link, atau intro dilewati) */
     complete() { apply(HERO_END); },
+    /**
+     * Skip Intro. Aman dipanggil kapan saja dan berkali-kali:
+     * hanya jalan sekali, dan tidak melakukan apa-apa kalau hero sudah selesai.
+     * @param {object} o
+     * @param {Function} [o.jump]  memindahkan scene ke HERO_END (null kalau 3D belum siap)
+     * @param {boolean} [o.instant] tanpa tirai (reduced motion)
+     * @returns {boolean} true kalau skip benar-benar dijalankan
+     */
+    skip({ jump, instant = false } = {}) {
+      if (finished || skipping) return false;
+      skipping = true;
+      root.classList.add('skipped');
+      hero.classList.add('is-skipping');
+      const finish = () => {
+        jump?.();                          // kamera, kapal, gear, mesin -> kondisi akhir yang benar
+        skipping = false;
+        apply(HERO_END);
+        hero.classList.remove('is-skipping');
+        hero.classList.add('is-skip-done');
+      };
+      if (instant) finish(); else setTimeout(finish, 360);
+      return true;
+    },
     /** WebGL gagal: tampilkan portfolio lengkap dengan latar statis */
     fallback() {
-      root.classList.remove('intro', 'intro-lock');
+      root.classList.remove('intro');
       root.classList.add('cine-failed');
+      setLocked(false);
       apply(HERO_END);
     },
     onDone(fn) { if (finished) fn(); else doneFns.push(fn); },
     get finished() { return finished; },
+    get skipping() { return skipping; },
   };
 }

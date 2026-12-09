@@ -34,16 +34,31 @@ const DEG = Math.PI / 180;
  * @param {number}   [o.endTime]    akhir timeline (default DURATION Phase 3)
  * @param {number}   [o.startAt]    mulai dari detik ini (default 0, atau endTime jika reduced motion)
  * @param {object}   [o.skyAnchor]  { landscape:[x,y], portrait:[x,y] } posisi layar (NDC) Saturnus di langit Titan pada frame akhir
+ * @param {boolean}  [o.autoplay]   mulai otomatis (default true). Phase 5: false -> diputar setelah loading screen
+ * @param {Function} [o.onProgress] (stage, { loaded, total }) progres loading yang NYATA:
+ *                                   'space' | 'saturn' (tekstur) | 'ship' (tekstur) | 'mission' | 'done'
+ * @param {Function} [o.onError]    error saat render / WebGL context hilang (dipanggil sekali)
  */
 export async function bootCinematic({
   container, overlayEl, onUpdate, onReady,
   extraTracks = [], endTime = DURATION, startAt = null, skyAnchor = null,
+  autoplay = true, onProgress, onError,
 }) {
+  const report = (stage, info = {}) => onProgress?.(stage, info);
+  // beri browser kesempatan menggambar status loading di antara langkah berat
+  const paint = () => new Promise((r) => { const t = setTimeout(r, 60); requestAnimationFrame(() => { clearTimeout(t); setTimeout(r, 0); }); });
+
   if (!isWebGLAvailable()) throw new Error('WebGL tidak tersedia');
 
   /* ---- Phase 1 ---- */
   const world = new SaturnScene(container);
-  await world.init();
+  report('space');
+  // tekstur Phase 1 dimuat lewat DefaultLoadingManager -> progres per file
+  const dlm = THREE.DefaultLoadingManager;
+  const prevProgress = dlm.onProgress;
+  dlm.onProgress = (url, loaded, total) => report('saturn', { loaded, total });
+  try { await world.init(); } finally { dlm.onProgress = prevProgress; }
+  await paint();
   world.setCameraMode('manual');           // kamera diambil alih timeline
   const spaceScene = world.scene;
   const reduced = world.reducedMotion;
@@ -54,7 +69,10 @@ export async function bootCinematic({
   const ship = await loadSpacecraft({
     detail: tier === 'high' ? 'high' : 'low',
     anisotropy: Math.min(4, world.renderer.capabilities.getMaxAnisotropy()),
+    onProgress: (loaded, total) => report('ship', { loaded, total }),
   });
+  report('mission');
+  await paint();
   const saturnDir = new THREE.Vector3();
   const spaceLight = createSpaceLighting({
     renderer: world.renderer, scene: spaceScene, sunDir: world.sunDir.value, saturnDir,
@@ -107,11 +125,12 @@ export async function bootCinematic({
   world.renderer.compile(surface.scene, world.camera);
   spaceScene.add(ship.object);
   world.renderer.compile(spaceScene, world.camera);
+  report('done');
 
   /* ---- Playback ---- */
   // reduced motion: mulai diam di komposisi akhir
   let time = Math.min(END, Math.max(0, startAt ?? (reduced ? END : 0)));
-  let playing = !reduced && time < END;
+  let playing = autoplay && !reduced && time < END;
   let idle = 0;                      // waktu "hidup" setelah timeline selesai (kabut tipis, lampu, handheld)
   let stage = 'space';
   let lastH = 0;
@@ -130,7 +149,26 @@ export async function bootCinematic({
     }
   }
 
-  world.onFrame(({ dt }) => {
+  // Error saat render (shader, GPU) atau WebGL context hilang -> berhenti dengan
+  // aman dan beri tahu pemanggil SEKALI (portfolio lalu pakai latar statis).
+  let failed = false;
+  const fail = (err) => {
+    if (failed) return;
+    failed = true;
+    playing = false;
+    world.stop();
+    console.error('[Cinematic] rendering dihentikan:', err);
+    onError?.(err);
+  };
+  const canvas = world.renderer.domElement;
+  const onLost = (e) => { e.preventDefault(); fail(new Error('WebGL context lost')); };
+  canvas.addEventListener('webglcontextlost', onLost);
+
+  world.onFrame((frame) => {
+    try { step(frame); } catch (err) { fail(err); }
+  });
+
+  function step({ dt }) {
     if (playing) {
       time = Math.min(END, time + Math.max(0, dt));   // frame pertama rAF bisa memberi dt negatif
       if (time >= END) { playing = false; onUpdate?.({ time, playing, scene: sceneAt(time), ended: true }); }
@@ -180,7 +218,7 @@ export async function bootCinematic({
     }
 
     if (playing) onUpdate?.({ time, playing, scene: sceneAt(time) });
-  });
+  }
 
   world.start();
   onReady?.();
@@ -203,8 +241,10 @@ export async function bootCinematic({
      * Koordinat dalam stage permukaan Titan (meter).
      */
     /** Bersihkan semua: timeline, efek, kapal, stage permukaan, lalu scene Phase 1 */
+    get failed() { return failed; },
     dispose() {
       playing = false;
+      canvas.removeEventListener('webglcontextlost', onLost);
       timeline.kill();
       setStage('space');
       engines.dispose(); atmosphere.dispose(); dust.dispose();

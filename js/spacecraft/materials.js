@@ -35,10 +35,13 @@ function loadTex(loader, url, { srgb = false, repeat = [1, 1], aniso = 4 } = {})
  * @param {object} o
  * @param {string} o.texturePath  folder tekstur spacecraft
  * @param {number} o.anisotropy
+ * @param {Function} [o.onProgress] (loaded, total) tiap tekstur selesai/gagal
  * @returns {{ materials: Record<string, THREE.Material>, textures: THREE.Texture[], ready: Promise<void> }}
  */
-export function createShipMaterials({ texturePath, anisotropy = 4 }) {
+export function createShipMaterials({ texturePath, anisotropy = 4, onProgress }) {
   const manager = new THREE.LoadingManager();
+  // progres nyata (jumlah tekstur selesai / total) untuk loading screen Phase 5
+  if (onProgress) manager.onProgress = (url, loaded, total) => onProgress(loaded, total);
   const ready = new Promise((resolve) => {
     manager.onLoad = resolve;
     manager.onError = (url) => { console.warn('[Spacecraft] tekstur gagal dimuat:', url); };
@@ -47,12 +50,12 @@ export function createShipMaterials({ texturePath, anisotropy = 4 }) {
   const p = texturePath;
   const a = anisotropy;
 
-  const hullAlbedo = loadTex(loader, p + 'hull-albedo.png', { srgb: true, repeat: [2, 3], aniso: a });
+  const hullAlbedo = loadTex(loader, p + 'hull-albedo.jpg', { srgb: true, repeat: [2, 3], aniso: a });
   const hullNormal = loadTex(loader, p + 'hull-normal.png', { repeat: [2, 3], aniso: a });
-  const hullRough = loadTex(loader, p + 'hull-rough.png', { repeat: [2, 3], aniso: a });
-  const tilesAlbedo = loadTex(loader, p + 'tiles-albedo.png', { srgb: true, repeat: [6, 6], aniso: a });
+  const hullRough = loadTex(loader, p + 'hull-rough.jpg', { repeat: [2, 3], aniso: a });
+  const tilesAlbedo = loadTex(loader, p + 'tiles-albedo.jpg', { srgb: true, repeat: [6, 6], aniso: a });
   const tilesNormal = loadTex(loader, p + 'tiles-normal.png', { repeat: [6, 6], aniso: a });
-  const foilNormal = loadTex(loader, p + 'foil-normal.png', { repeat: [2, 2], aniso: a });
+  const foilNormal = loadTex(loader, p + 'foil-normal.jpg', { repeat: [2, 2], aniso: a });
   const bellNormal = loadTex(loader, p + 'bell-normal.png', { repeat: [1, 1], aniso: a });
   const textures = [hullAlbedo, hullNormal, hullRough, tilesAlbedo, tilesNormal, foilNormal, bellNormal];
 
