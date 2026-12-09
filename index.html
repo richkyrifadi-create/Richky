@@ -483,53 +483,68 @@
         </div>
         <p class="max-w-sm text-sm">Pengalaman kerja saya di luar kampus, sebagai crew di berbagai acara.</p>
       </div>
-      <!-- Untuk menambah pengalaman: copy satu blok <article> di bawah. -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-px bg-slate-800 border border-slate-800">
-        <article class="group bg-brand-dark flex flex-col sm:flex-row hover:bg-white/[0.03] transition-colors">
-          <div class="sm:w-2/5 aspect-[3/4] sm:aspect-auto overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5">
-            <img src="pengalaman/danone.jpg" alt="Richky saat bertugas sebagai Event Floor di acara Danone" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+      <!-- Pengalaman dikelompokkan. Klik untuk membuka. Untuk menambah pengalaman: copy satu blok <article> di dalamnya. -->
+      <details class="group/p border border-slate-800 bg-slate-800">
+        <summary class="list-none cursor-pointer bg-brand-dark hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row [&::-webkit-details-marker]:hidden">
+          <div class="sm:w-72 aspect-[16/9] sm:aspect-auto sm:h-48 overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5 flex-none">
+            <img src="pengalaman/aqua.jpg" alt="Sampul Crew Event" loading="lazy" class="w-full h-full object-cover">
           </div>
-          <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
-            <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/01 · Event</p>
-            <h3 class="text-2xl font-semibold text-white">Event Floor</h3>
-            <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Rapat Danone &amp; Mitra</p>
-            <p class="text-sm leading-relaxed">Bertugas di area acara untuk memastikan jalannya rapat Danone bersama para mitranya berjalan lancar.</p>
+          <div class="p-6 lg:p-8 flex flex-1 items-center justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Event · 4 pengalaman</p>
+              <h3 class="text-2xl sm:text-3xl font-semibold text-white">Crew Event</h3>
+              <p class="text-sm">Danone, peluncuran buku, Aqua, dan Mizone.</p>
+            </div>
+            <span class="flex-none inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white"><span class="group-open/p:hidden">Lihat</span><span class="hidden group-open/p:inline">Tutup</span><svg class="icon w-4 h-4 transition-transform group-open/p:rotate-180"><use href="#i-arrow-down"/></svg></span>
           </div>
-        </article>
-        <article class="group bg-brand-dark flex flex-col sm:flex-row hover:bg-white/[0.03] transition-colors">
-          <div class="sm:w-2/5 aspect-[3/4] sm:aspect-auto overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5">
-            <img src="pengalaman/peluncuran-buku.jpg" alt="Richky saat bertugas sebagai Crew Konsumsi di acara peluncuran buku" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-          </div>
-          <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
-            <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/02 · Event</p>
-            <h3 class="text-2xl font-semibold text-white">Crew Konsumsi</h3>
-            <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Peluncuran Buku Bahlil Lahadalia</p>
-            <p class="text-sm leading-relaxed">Bertugas di bagian konsumsi pada acara peluncuran buku Bapak Bahlil Lahadalia.</p>
-          </div>
-        </article>
-        <article class="group bg-brand-dark flex flex-col sm:flex-row hover:bg-white/[0.03] transition-colors">
-          <div class="sm:w-2/5 aspect-[3/4] sm:aspect-auto overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5">
-            <img src="pengalaman/aqua.jpg" alt="Richky bersama tim crew event Aqua di Stadion Pakansari" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-          </div>
-          <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
-            <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/03 · Event · Jul 2026</p>
-            <h3 class="text-2xl font-semibold text-white">Crew Event Aqua</h3>
-            <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Stadion Pakansari, Bogor</p>
-            <p class="text-sm leading-relaxed">Bertugas sebagai crew event Aqua pada laga Timnas Indonesia vs Kamboja dan Indonesia vs Vietnam.</p>
-          </div>
-        </article>
-        <article class="group bg-brand-dark flex flex-col sm:flex-row hover:bg-white/[0.03] transition-colors">
-          <div class="sm:w-2/5 aspect-[3/4] sm:aspect-auto overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5">
-            <img src="pengalaman/mizone.jpg" alt="Richky bersama crew games Mizone di Senayan Park" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-          </div>
-          <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
-            <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/04 · Event · Jul 2026</p>
-            <h3 class="text-2xl font-semibold text-white">Crew Games Mizone</h3>
-            <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Nobar Final Piala Dunia 2026 · Senayan Park</p>
-            <p class="text-sm leading-relaxed">Bertugas sebagai crew bagian main games di booth Mizone saat nonton bareng final Piala Dunia.</p>
-          </div>
-        </article>
-      </div>
+        </summary>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-px border-t border-slate-800">
+          <article class="group bg-brand-dark flex flex-col sm:flex-row hover:bg-white/[0.03] transition-colors">
+            <div class="sm:w-2/5 aspect-[3/4] sm:aspect-auto overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5">
+              <img src="pengalaman/danone.jpg" alt="Richky saat bertugas sebagai Event Floor di acara Danone" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
+              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/01 · Event</p>
+              <h3 class="text-2xl font-semibold text-white">Event Floor</h3>
+              <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Rapat Danone &amp; Mitra</p>
+              <p class="text-sm leading-relaxed">Bertugas di area acara untuk memastikan jalannya rapat Danone bersama para mitranya berjalan lancar.</p>
+            </div>
+          </article>
+          <article class="group bg-brand-dark flex flex-col sm:flex-row hover:bg-white/[0.03] transition-colors">
+            <div class="sm:w-2/5 aspect-[3/4] sm:aspect-auto overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5">
+              <img src="pengalaman/peluncuran-buku.jpg" alt="Richky saat bertugas sebagai Crew Konsumsi di acara peluncuran buku" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
+              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/02 · Event</p>
+              <h3 class="text-2xl font-semibold text-white">Crew Konsumsi</h3>
+              <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Peluncuran Buku Bahlil Lahadalia</p>
+              <p class="text-sm leading-relaxed">Bertugas di bagian konsumsi pada acara peluncuran buku Bapak Bahlil Lahadalia.</p>
+            </div>
+          </article>
+          <article class="group bg-brand-dark flex flex-col sm:flex-row hover:bg-white/[0.03] transition-colors">
+            <div class="sm:w-2/5 aspect-[3/4] sm:aspect-auto overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5">
+              <img src="pengalaman/aqua.jpg" alt="Richky bersama tim crew event Aqua di Stadion Pakansari" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
+              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/03 · Event · Jul 2026</p>
+              <h3 class="text-2xl font-semibold text-white">Crew Event Aqua</h3>
+              <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Stadion Pakansari, Bogor</p>
+              <p class="text-sm leading-relaxed">Bertugas sebagai crew event Aqua pada laga Timnas Indonesia vs Kamboja dan Indonesia vs Vietnam.</p>
+            </div>
+          </article>
+          <article class="group bg-brand-dark flex flex-col sm:flex-row hover:bg-white/[0.03] transition-colors">
+            <div class="sm:w-2/5 aspect-[3/4] sm:aspect-auto overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5">
+              <img src="pengalaman/mizone.jpg" alt="Richky bersama crew games Mizone di Senayan Park" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
+              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/04 · Event · Jul 2026</p>
+              <h3 class="text-2xl font-semibold text-white">Crew Games Mizone</h3>
+              <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Nobar Final Piala Dunia 2026 · Senayan Park</p>
+              <p class="text-sm leading-relaxed">Bertugas sebagai crew bagian main games di booth Mizone saat nonton bareng final Piala Dunia.</p>
+            </div>
+          </article>
+        </div>
+      </details>
     </div>
   </section>
 
