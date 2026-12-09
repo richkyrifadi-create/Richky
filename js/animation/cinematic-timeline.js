@@ -21,6 +21,8 @@ export function createState() {
   return {
     // C. kamera
     camAz: 180, camEl: 9, camDist: 1.6, camFov: 38, lookAhead: 2.2, lookUp: 0, lookSaturn: 0, lookTitan: 0, frameSaturn: 0,
+    // lens shift komposisi (NDC): landscape & portrait — dipakai hero Phase 4
+    lensX: 0, lensY: 0, pLensX: 0, pLensY: 0,
     // B. rotasi tambahan kapal
     roll: 0, pitch: 0, roll2: 0,
     // D. mesin & lampu

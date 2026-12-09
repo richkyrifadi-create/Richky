@@ -24,7 +24,21 @@ import { compressionAt, shakeAt, createLandingDust } from './animation/landing-e
 
 const DEG = Math.PI / 180;
 
-export async function bootCinematic({ container, overlayEl, onUpdate, onReady }) {
+/**
+ * @param {object}   o
+ * @param {Element}  o.container    elemen tempat canvas dipasang
+ * @param {Element}  [o.overlayEl]  lapisan kabut 2D
+ * @param {Function} [o.onUpdate]   ({ time, playing, scene, ended })
+ * @param {Function} [o.onReady]
+ * @param {Function[]} [o.extraTracks] fn(timeline, state) -> tambah tween setelah Phase 3 (dipakai Phase 4)
+ * @param {number}   [o.endTime]    akhir timeline (default DURATION Phase 3)
+ * @param {number}   [o.startAt]    mulai dari detik ini (default 0, atau endTime jika reduced motion)
+ * @param {object}   [o.skyAnchor]  { landscape:[x,y], portrait:[x,y] } posisi layar (NDC) Saturnus di langit Titan pada frame akhir
+ */
+export async function bootCinematic({
+  container, overlayEl, onUpdate, onReady,
+  extraTracks = [], endTime = DURATION, startAt = null, skyAnchor = null,
+}) {
   if (!isWebGLAvailable()) throw new Error('WebGL tidak tersedia');
 
   /* ---- Phase 1 ---- */
@@ -54,6 +68,9 @@ export async function bootCinematic({ container, overlayEl, onUpdate, onReady })
   /* ---- Modul animasi ---- */
   const state = createState();
   const timeline = createCinematicTimeline(state);
+  for (const fn of extraTracks) fn(timeline, state);
+  const END = Math.max(DURATION, endTime);
+  timeline.set({}, {}, END);
   const motion = createShipMotion(ship);
   const cam = createCameraSequence(world.camera);
   const gear = createGearAnimator(ship);
@@ -72,12 +89,13 @@ export async function bootCinematic({ container, overlayEl, onUpdate, onReady })
     if (Math.abs(aspect - skyAspect) < 1e-3) return;
     skyAspect = aspect;
     const keep = timeline.time();
-    timeline.time(DURATION, false);
-    const info = motion.apply(DURATION, state, 0);
-    cam.apply(state, info, { aspect }, { time: DURATION, reduced, shake: shakeAt(DURATION, state), heightAt: surface.heightAt });
+    timeline.time(END, false);
+    const info = motion.apply(END, state, 0);
+    cam.apply(state, info, { aspect }, { time: END, reduced, shake: shakeAt(END, state), heightAt: surface.heightAt });
     finalCam.position.copy(cam.out.position); finalCam.target.copy(cam.out.target); finalCam.fov = cam.out.fov;
     const portrait = aspect < 1;
-    _sky.set(portrait ? -0.3 : -0.5, portrait ? 0.66 : 0.58, 0.5).unproject(world.camera).sub(world.camera.position);
+    const [ax, ay] = (skyAnchor && (portrait ? skyAnchor.portrait : skyAnchor.landscape)) || (portrait ? [-0.3, 0.66] : [-0.5, 0.58]);
+    _sky.set(ax, ay, 0.5).unproject(world.camera).sub(world.camera.position);
     surface.setSaturnDirection(_sky);
     timeline.time(keep, false);
   }
@@ -91,8 +109,10 @@ export async function bootCinematic({ container, overlayEl, onUpdate, onReady })
   world.renderer.compile(spaceScene, world.camera);
 
   /* ---- Playback ---- */
-  let playing = !reduced;            // reduced motion: mulai diam di komposisi akhir
-  let time = reduced ? DURATION : 0;
+  // reduced motion: mulai diam di komposisi akhir
+  let time = Math.min(END, Math.max(0, startAt ?? (reduced ? END : 0)));
+  let playing = !reduced && time < END;
+  let idle = 0;                      // waktu "hidup" setelah timeline selesai (kabut tipis, lampu, handheld)
   let stage = 'space';
   let lastH = 0;
   const v0 = motion.touchdownSpeed;
@@ -112,9 +132,12 @@ export async function bootCinematic({ container, overlayEl, onUpdate, onReady })
 
   world.onFrame(({ dt }) => {
     if (playing) {
-      time = Math.min(DURATION, time + Math.max(0, dt));   // frame pertama rAF bisa memberi dt negatif
-      if (time >= DURATION) { playing = false; onUpdate?.({ time, playing, scene: sceneAt(time), ended: true }); }
+      time = Math.min(END, time + Math.max(0, dt));   // frame pertama rAF bisa memberi dt negatif
+      if (time >= END) { playing = false; onUpdate?.({ time, playing, scene: sceneAt(time), ended: true }); }
+    } else if (time >= END && !reduced) {
+      idle += Math.max(0, dt);
     }
+    const fx = time + idle;          // jam untuk efek ambient (tidak memengaruhi timeline)
     placeSkySaturn();
     timeline.time(time, false);
 
@@ -136,17 +159,17 @@ export async function bootCinematic({ container, overlayEl, onUpdate, onReady })
     }
 
     cam.apply(state, info, { aspect: world.camera.aspect }, {
-      time, reduced, shake: shakeAt(time, state), heightAt: stage === 'surface' ? surface.heightAt : null,
+      time: fx, reduced, shake: shakeAt(time, state), heightAt: stage === 'surface' ? surface.heightAt : null,
     });
 
     engines.update(time, state, info.scale, stage);
     // lampu navigasi: amber menyala tetap, putih berkedip (strobe)
     const [amber, white] = ship.parts.navigationLights.userData.spriteMaterials;
-    const strobe = (time % 1.6) < 0.09 ? 1 : 0.15;
+    const strobe = (fx % 1.6) < 0.09 ? 1 : 0.15;
     amber.opacity = 0.55 * state.nav;
     if (white) white.opacity = 0.7 * state.nav * strobe;
 
-    atmosphere.update(time, state, { camera: world.camera, shipInfo: info, stage });
+    atmosphere.update(fx, state, { camera: world.camera, shipInfo: info, stage });
     if (stage === 'surface') {
       dust.update(time, Math.max(state.engineMain, state.engineSide), info.altitude);
       ship.object.getWorldPosition(shipCenter);
@@ -166,12 +189,15 @@ export async function bootCinematic({ container, overlayEl, onUpdate, onReady })
     world, ship, state, timeline, surface,
     get time() { return time; },
     get playing() { return playing; },
-    duration: DURATION,
+    duration: END,
+    /** nyalakan/matikan render loop (mis. saat hero tidak terlihat di layar) */
+    setActive(on) { if (on) world.start(); else world.stop(); },
+    get active() { return world.running; },
     scenes: SCENES,
-    play() { if (time >= DURATION) time = 0; playing = true; emit(); },
+    play() { if (time >= END) time = 0; idle = 0; playing = true; emit(); },
     pause() { playing = false; emit(); },
-    replay() { time = 0; playing = true; emit(); },
-    seek(t) { time = Math.min(DURATION, Math.max(0, typeof t === 'string' ? timeline.labels[t] ?? 0 : t)); emit(); },
+    replay() { time = 0; idle = 0; playing = true; emit(); },
+    seek(t) { idle = 0; time = Math.min(END, Math.max(0, typeof t === 'string' ? timeline.labels[t] ?? 0 : t)); emit(); if (!world.running) world.renderOnce(); },
     /**
      * Posisi kamera final -> titik awal Phase 4 (transisi ke hero portfolio).
      * Koordinat dalam stage permukaan Titan (meter).

@@ -8,12 +8,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#03060B">
+<!-- Phase 4: tentukan mode pembuka SEBELUM halaman dirender (tanpa kedip) -->
+<script>
+  (function () {
+    var d = document.documentElement, gl = false;
+    d.classList.add('js');
+    try {
+      var c = document.createElement('canvas'), ctx = c.getContext('webgl2') || c.getContext('webgl');
+      gl = !!ctx;
+      var lose = ctx && ctx.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    } catch (e) {}
+    var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var deepLink = location.hash && location.hash !== '#home' && location.hash !== '#hero';
+    if (!gl) d.classList.add('no-webgl');
+    else if (!reduced && !deepLink) d.classList.add('intro', 'intro-lock');
+    // Pengaman: kalau scene 3D belum siap dalam 15 detik, tampilkan portfolio biasa
+    setTimeout(function () {
+      if (!d.classList.contains('cine-ready') && d.classList.contains('intro')) {
+        d.classList.remove('intro', 'intro-lock');
+      }
+    }, 15000);
+  })();
+</script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
   tailwind.config = {
     theme: {
       extend: {
-        colors: { brand: { dark: '#0B0D11', accent: '#7DD3FC' } },
+        // Phase 4: palet Saturnus (deep navy + Saturn gold), sama dengan scene 3D
+        colors: { brand: { dark: '#080D18', accent: '#C8A46B', orange: '#C9824D', navy: '#111B2C' } },
         fontFamily: {
           sans: ['Inter', 'system-ui', 'sans-serif'],
           mono: ['"Geist Mono"', 'ui-monospace', 'monospace']
@@ -22,11 +46,8 @@
     }
   }
 </script>
-<style>
-  .text-stroke { -webkit-text-stroke: 1px rgba(255,255,255,0.25); color: transparent; }
-  .icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
-</style>
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body class="bg-brand-dark text-slate-400 font-sans antialiased selection:bg-brand-accent selection:text-brand-dark">
 
@@ -59,15 +80,15 @@
 </div>
 
 <!-- Header -->
-<header class="fixed top-0 inset-x-0 z-50 h-20 backdrop-blur-md bg-brand-dark/90 border-b border-slate-800">
+<header id="siteHeader" class="fixed top-0 inset-x-0 z-50 h-20 backdrop-blur-md bg-brand-dark/90 border-b border-slate-800">
   <div class="mx-auto max-w-[1600px] h-full px-4 sm:px-8 flex items-center justify-between gap-6">
     <div class="flex items-center gap-4">
-      <button id="menuToggle" type="button" aria-label="Buka menu" class="w-10 h-10 grid place-items-center border border-slate-800 hover:border-brand-accent hover:text-brand-accent transition-colors">
+      <button id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menuPanel" data-reveal="nav" class="w-10 h-10 grid place-items-center border border-slate-800 hover:border-brand-accent hover:text-brand-accent transition-colors">
         <svg class="icon"><use href="#i-menu"/></svg>
       </button>
-      <a href="#home" class="font-mono text-sm tracking-widest text-white uppercase">Richky<span class="text-brand-accent">®</span></a>
+      <a href="#home" data-reveal="brand" class="font-mono text-sm tracking-widest text-white uppercase">Richky<span class="text-brand-accent">®</span></a>
     </div>
-    <nav class="hidden md:flex items-center gap-6 lg:gap-10 font-mono text-xs uppercase tracking-widest">
+    <nav aria-label="Navigasi utama" data-reveal="nav" class="hidden lg:flex items-center gap-6 xl:gap-10 font-mono text-xs uppercase tracking-widest">
       <a href="#tentang" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">01</span> Tentang</a>
       <a href="#keahlian" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">02</span> Keahlian</a>
       <a href="#proyek" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">03</span> Proyek</a>
@@ -75,7 +96,7 @@
       <a href="#pengalaman" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">05</span> Pengalaman</a>
       <a href="#kontak" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">06</span> Kontak</a>
     </nav>
-    <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brand-dark bg-brand-accent px-4 py-2.5 hover:bg-white transition-colors">
+    <a href="#kontak" data-reveal="nav" class="hidden sm:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brand-dark bg-brand-accent px-4 py-2.5 hover:bg-white transition-colors">
       Hubungi <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg>
     </a>
   </div>
@@ -84,7 +105,7 @@
 <!-- Sidebar menu -->
 <div id="menuContainer" class="fixed inset-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300">
   <div id="menuOverlay" class="absolute inset-0 bg-black/60"></div>
-  <aside id="menuPanel" class="absolute left-0 top-0 h-full w-80 max-w-[85vw] bg-brand-dark border-r border-slate-800 -translate-x-full transition-transform duration-500 flex flex-col">
+  <aside id="menuPanel" aria-label="Menu" class="absolute left-0 top-0 h-full w-80 max-w-[85vw] bg-brand-dark border-r border-slate-800 -translate-x-full transition-transform duration-500 flex flex-col">
     <div class="h-20 px-6 flex items-center justify-between border-b border-slate-800">
       <span class="font-mono text-xs uppercase tracking-widest">Menu</span>
       <button id="closeMenu" type="button" aria-label="Tutup menu" class="w-10 h-10 grid place-items-center border border-slate-800 hover:border-brand-accent hover:text-brand-accent transition-colors">
@@ -110,19 +131,60 @@
 
 <main id="home">
 
-  <!-- 1. Hero -->
-  <section class="relative z-10 min-h-screen pt-20 overflow-hidden border-b border-slate-800">
-    <div data-us-project="bKN5upvoulAmWvInmHza" class="absolute inset-0 -z-10 opacity-60 pointer-events-none" aria-hidden="true"></div>
-    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_35%,rgba(125,211,252,0.12),transparent_60%)]" aria-hidden="true"></div>
-    <div class="mx-auto max-w-[1600px] px-4 sm:px-8 min-h-[calc(100vh-5rem)] flex flex-col justify-center gap-12 py-12 lg:py-16">
-      <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">[ Portfolio — 2026 ]</p>
+  <!-- 1. Hero — panggung 3D (opening sinematik Phase 1–3 berakhir di sini) -->
+  <section id="hero" class="hero" aria-labelledby="heroTitle" aria-busy="true">
+    <div id="cosmos" class="hero-stage" aria-hidden="true"></div>
+    <div class="hero-fallback" aria-hidden="true"><img src="assets/hero-fallback.jpg" alt="" width="1584" height="1000" loading="lazy" decoding="async"></div>
+    <div id="haze" class="cine-haze" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="intro-chrome" aria-hidden="true">
+      <div class="intro-loader"><i></i><span>Menyiapkan perjalanan</span></div>
+      <p class="intro-caption"><span>Titan Mission</span><b id="introNum">01</b><span>/ 07 ·</span><span id="introName">Mission Departure</span></p>
+    </div>
 
-      <!-- Nama + kartu ID lineart ala kantor -->
-      <div class="grid sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-12 sm:gap-8 lg:gap-12">
-        <h1 class="font-extrabold uppercase leading-[0.85] tracking-tighter text-white text-[3.4rem] sm:text-5xl md:text-7xl lg:text-8xl xl:text-[9rem]">
-          Richky<br><span class="text-stroke">Rifadi</span>
-        </h1>
-        <div class="relative w-64 md:w-64 lg:w-72 xl:w-80 pt-20 justify-self-center sm:justify-self-end">
+    <div class="hero-content mx-auto w-full max-w-[1600px] px-4 sm:px-8">
+      <div class="hero-copy">
+        <p class="hero-kicker" data-reveal="title">[ Portfolio — 2026 ]</p>
+        <h1 id="heroTitle" class="hero-title" data-reveal="title">Richky<br><span>Rifadi</span></h1>
+        <p class="hero-tagline" data-reveal="intro">Exploring Technology. Building the Future.</p>
+        <p class="hero-intro" data-reveal="intro">
+          Mahasiswa Teknologi Informasi di Pradita University yang tertarik pada cybersecurity dan jaringan komputer, serta senang membangun pengalaman digital. Target karier saya: Cybersecurity Engineer.
+        </p>
+        <div class="hero-cta" data-reveal="cta">
+          <a href="#tugas" class="btn btn-primary">Lihat Karya Saya <svg class="icon w-4 h-4" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          <a href="#tentang" class="btn btn-ghost">Tentang Saya</a>
+        </div>
+        <p class="hero-status" data-reveal="decor"><span class="dot" aria-hidden="true"></span>Terbuka untuk magang &amp; kolaborasi</p>
+      </div>
+    </div>
+    <a href="#tentang" class="hero-scroll" data-reveal="decor"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- 2. Tentang -->
+  <section id="tentang" class="relative z-10 border-b border-slate-800 scroll-mt-20">
+    <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-24 lg:py-32 flex flex-col gap-12">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest"><span class="text-brand-accent">01</span> / Tentang</p>
+      </div>
+      <div class="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-16 lg:gap-12 items-start">
+      <div>
+        <p class="text-2xl sm:text-4xl lg:text-5xl font-medium leading-tight tracking-tight text-white max-w-4xl">
+          Saya Richky Rifadi, mahasiswa Teknologi Informasi yang sedang membangun karier di bidang <span class="text-brand-accent">keamanan siber</span>.
+        </p>
+        <p class="mt-8 text-lg text-slate-400 max-w-2xl leading-relaxed">
+          Saya tertarik memahami cara sebuah sistem bekerja, bagaimana sistem itu bisa diserang, dan cara melindunginya. Saat ini saya memperdalam pengembangan web sebagai fondasi untuk menjadi Cybersecurity Engineer yang paham sisi pembuat sekaligus sisi penyerang.
+        </p>
+        <dl class="mt-14 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-px bg-slate-800 border border-slate-800">
+          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Pendidikan</dt><dd class="text-white">Teknologi Informasi, Pradita University</dd></div>
+          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Target karier</dt><dd class="text-white">Cybersecurity Engineer</dd></div>
+          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Cara kerja</dt><dd class="text-white">Teliti, fokus, dan senang memecahkan masalah</dd></div>
+          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Di luar kuliah</dt><dd class="text-white">Game, musik, dan FC Barcelona</dd></div>
+        </dl>
+      </div>
+
+      <!-- Kartu ID (foto) & status — dipindah dari hero lama, isi tidak diubah -->
+      <div class="flex flex-col gap-10 w-full sm:w-auto items-center lg:items-end">
+        <div class="relative w-64 md:w-64 lg:w-72 xl:w-80 pt-20 ">
           <svg class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-20 text-brand-accent" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
             <path d="M24 0 70 80M38 0 76 74M136 0 90 80M122 0 84 74"/>
             <rect x="66" y="76" width="28" height="14" rx="3"/>
@@ -152,19 +214,7 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-8 items-end">
-        <div class="lg:col-span-6 flex flex-col gap-8">
-          <p class="text-lg sm:text-xl text-slate-300 max-w-xl leading-relaxed">
-            Mahasiswa IT di <span class="text-white">Pradita University</span> yang sedang mengasah keahlian untuk menjadi <span class="text-brand-accent">Cybersecurity Engineer</span>.
-          </p>
-          <a href="#tentang" class="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-white group w-fit">
-          <span class="w-10 h-10 grid place-items-center border border-slate-700 group-hover:border-brand-accent group-hover:text-brand-accent transition-colors"><svg class="icon w-4 h-4"><use href="#i-arrow-down"/></svg></span>
-          Scroll ke bawah
-        </a>
-        </div>
-        <div class="lg:col-span-5 lg:col-start-8">
+        <div class="w-full sm:w-96">
           <div class="bg-white/5 backdrop-blur-sm border border-slate-800 p-6">
           <div class="flex items-center justify-between mb-5">
             <span class="font-mono text-xs uppercase tracking-widest text-white">Status Saat Ini</span>
@@ -181,28 +231,6 @@
         </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 2. Tentang -->
-  <section id="tentang" class="relative z-10 border-b border-slate-800 scroll-mt-20">
-    <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-24 lg:py-32 flex flex-col gap-12">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-widest"><span class="text-brand-accent">01</span> / Tentang</p>
-      </div>
-      <div>
-        <p class="text-2xl sm:text-4xl lg:text-5xl font-medium leading-tight tracking-tight text-white max-w-4xl">
-          Saya Richky Rifadi, mahasiswa Teknologi Informasi yang sedang membangun karier di bidang <span class="text-brand-accent">keamanan siber</span>.
-        </p>
-        <p class="mt-8 text-lg text-slate-400 max-w-2xl leading-relaxed">
-          Saya tertarik memahami cara sebuah sistem bekerja, bagaimana sistem itu bisa diserang, dan cara melindunginya. Saat ini saya memperdalam pengembangan web sebagai fondasi untuk menjadi Cybersecurity Engineer yang paham sisi pembuat sekaligus sisi penyerang.
-        </p>
-        <dl class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-800 border border-slate-800">
-          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Pendidikan</dt><dd class="text-white">Teknologi Informasi, Pradita University</dd></div>
-          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Target karier</dt><dd class="text-white">Cybersecurity Engineer</dd></div>
-          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Cara kerja</dt><dd class="text-white">Teliti, fokus, dan senang memecahkan masalah</dd></div>
-          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Di luar kuliah</dt><dd class="text-white">Game, musik, dan FC Barcelona</dd></div>
-        </dl>
       </div>
     </div>
   </section>
@@ -617,50 +645,14 @@
   <svg class="icon"><use href="#i-arrow-up"/></svg>
 </a>
 
-<script>
-  // Menu
-  const menuContainer = document.getElementById('menuContainer');
-  const menuPanel = document.getElementById('menuPanel');
-  function openMenu() {
-    menuContainer.classList.remove('opacity-0', 'pointer-events-none');
-    menuPanel.classList.remove('-translate-x-full');
-    menuPanel.classList.add('translate-x-0');
-  }
-  function closeMenu() {
-    menuContainer.classList.add('opacity-0', 'pointer-events-none');
-    menuPanel.classList.add('-translate-x-full');
-    menuPanel.classList.remove('translate-x-0');
-  }
-  document.getElementById('menuToggle').addEventListener('click', openMenu);
-  document.getElementById('closeMenu').addEventListener('click', closeMenu);
-  document.getElementById('menuOverlay').addEventListener('click', closeMenu);
-  document.querySelectorAll('.menu-link').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-
-  // Back to top
-  const btt = document.getElementById('backToTop');
-  const onScroll = () => {
-    const show = window.scrollY > 300;
-    btt.classList.toggle('opacity-0', !show);
-    btt.classList.toggle('pointer-events-none', !show);
-    btt.classList.toggle('translate-y-4', !show);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Salin email
-  document.getElementById('copyMail').addEventListener('click', async e => {
-    const label = e.currentTarget.querySelector('span');
-    const mail = document.getElementById('mail');
-    try { await navigator.clipboard.writeText(mail.textContent); label.textContent = 'Tersalin'; }
-    catch { const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); label.textContent = 'Tekan Ctrl+C'; }
-    setTimeout(() => label.textContent = 'Salin email', 2000);
-  });
+<!-- Phase 4: scene 3D + transisi + navigasi (ES modules, tanpa build step) -->
+<script type="importmap">
+  { "imports": {
+      "three": "./js/vendor/three.module.min.js",
+      "three/addons/": "./js/vendor/addons/",
+      "gsap": "./js/vendor/gsap-core.module.min.js"
+  } }
 </script>
-
-<!-- Background animasi hero (Unicorn Studio) -->
-<script>
-  !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.34/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head||document.body).appendChild(i)}}();
-</script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

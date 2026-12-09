@@ -1,0 +1,107 @@
+/* intro.css — Phase 4: panggung 3D di dalam hero + lapisan opening sinematik.
+ * Canvas ada di DALAM section hero (bukan halaman terpisah). Saat opening,
+ * hero memenuhi layar dan scroll dikunci; setelah itu canvas jadi latar hero. */
+
+:root {
+  --space-black: #03060B;
+  --deep-navy: #080D18;
+  --dark-blue: #111B2C;
+  --saturn-gold: #C8A46B;
+  --muted-orange: #C9824D;
+  --soft-white: #E8EAF0;
+}
+
+.hero {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--space-black);
+  isolation: isolate;
+}
+
+/* Kanvas 3D */
+.hero-stage { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 1.4s ease; }
+.cine-ready .hero-stage { opacity: 1; }
+.hero-stage canvas { display: block; width: 100%; height: 100%; }
+
+/* Latar statis kalau WebGL tidak ada / scene gagal dimuat */
+.hero-fallback { position: absolute; inset: 0; z-index: 0; display: none; }
+.hero-fallback img { width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%; }
+.no-webgl .hero-fallback, .cine-failed .hero-fallback { display: block; }
+
+/* Kabut atmosfer Titan (dikendalikan timeline Phase 3) */
+.cine-haze {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(120% 90% at 50% 55%, rgba(214, 160, 104, 0.95), rgba(150, 98, 56, 1) 70%), #8A5A33;
+  will-change: opacity;
+}
+
+/* Gradasi supaya teks hero terbaca + menyatu ke section berikutnya */
+.hero-shade {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 13, 24, 0.86) 0%, rgba(8, 13, 24, 0.62) 30%, rgba(8, 13, 24, 0.12) 58%, rgba(8, 13, 24, 0) 70%),
+    linear-gradient(0deg, var(--deep-navy) 0%, rgba(8, 13, 24, 0) 24%),
+    linear-gradient(180deg, rgba(8, 13, 24, 0.55) 0%, rgba(8, 13, 24, 0) 18%);
+  opacity: 1;
+  transition: opacity 2.4s ease;
+}
+.intro .hero.is-cinema .hero-shade { opacity: 0; }
+@media (max-aspect-ratio: 1/1) {
+  .hero-shade {
+    background:
+      linear-gradient(105deg, rgba(8, 13, 24, 0.72) 0%, rgba(8, 13, 24, 0.35) 55%, rgba(8, 13, 24, 0) 80%),
+      linear-gradient(180deg, rgba(8, 13, 24, 0.55) 0%, rgba(8, 13, 24, 0.45) 45%, rgba(8, 13, 24, 0) 66%),
+      linear-gradient(0deg, var(--deep-navy) 0%, rgba(8, 13, 24, 0) 16%);
+  }
+}
+
+/* Lapisan opening: letterbox + keterangan scene + loader */
+.intro-chrome { position: absolute; inset: 0; z-index: 3; pointer-events: none; display: none; }
+.intro .intro-chrome { display: block; }
+.intro-chrome::before, .intro-chrome::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 6vh; background: var(--space-black);
+  transition: transform 1.6s cubic-bezier(.6, 0, .2, 1);
+}
+.intro-chrome::before { top: 0; }
+.intro-chrome::after { bottom: 0; }
+.hero.is-revealed .intro-chrome::before { transform: translateY(-100%); }
+.hero.is-revealed .intro-chrome::after { transform: translateY(100%); }
+@media (max-aspect-ratio: 1/1) { .intro-chrome::before, .intro-chrome::after { height: 0; } }
+
+.intro-caption {
+  position: absolute; left: clamp(16px, 3vw, 40px); bottom: calc(6vh + 18px);
+  display: flex; align-items: center; gap: 10px;
+  font: 500 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(232, 234, 240, 0.6);
+  opacity: 0; transition: opacity 1s ease;
+}
+.cine-ready .hero.is-cinema .intro-caption { opacity: 1; }
+.intro-caption b { color: var(--saturn-gold); font-weight: 500; }
+@media (max-aspect-ratio: 1/1) { .intro-caption { bottom: calc(24px + env(safe-area-inset-bottom)); } }
+
+.intro-loader {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; justify-items: center; gap: 14px;
+  font: 500 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(232, 234, 240, 0.55);
+  transition: opacity .8s ease;
+}
+.intro-loader i {
+  display: block; width: 140px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--saturn-gold), transparent) 0 0 / 50% 100% no-repeat, rgba(232, 234, 240, 0.12);
+  animation: intro-sweep 1.4s ease-in-out infinite;
+}
+@keyframes intro-sweep { from { background-position: -100% 0, 0 0; } to { background-position: 200% 0, 0 0; } }
+.cine-ready .intro-loader, .cine-failed .intro-loader { opacity: 0; }
+
+/* Scroll dikunci selama opening */
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage, .hero-shade, .intro-chrome::before, .intro-chrome::after { transition: none; }
+  .intro-loader i { animation: none; }
+}

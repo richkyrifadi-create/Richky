@@ -108,7 +108,16 @@ export function createCameraSequence(camera) {
       camera.fov = fov;
       camera.near = ship.stage === 'space' ? 0.004 : 0.2;
       camera.far = ship.stage === 'space' ? 4000 : 6000;
-      camera.clearViewOffset();       // matikan lens-shift komposisi Phase 1
+      // Lens shift (geser komposisi tanpa memutar kamera). Phase 3 = 0 -> tanpa shift.
+      // Dipakai hero Phase 4: kapal di kanan (landscape) / di bawah (portrait).
+      const lx = portrait ? state.pLensX || 0 : state.lensX || 0;
+      const ly = portrait ? state.pLensY || 0 : state.lensY || 0;
+      if (lx || ly) {
+        const H = 1000, W = H * view.aspect;
+        camera.setViewOffset(W, H, -lx * W * 0.5, ly * H * 0.5, W, H);
+      } else {
+        camera.clearViewOffset();     // matikan lens-shift komposisi Phase 1
+      }
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       return out;
