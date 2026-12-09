@@ -2,7 +2,7 @@
  * main.js — entry point halaman portfolio (index.html).
  *
  * Satu halaman, satu canvas, satu render loop:
- *   loading screen -> opening sinematik (Phase 1–3) -> pullback kamera -> hero portfolio.
+ *   (aset dimuat di background) -> opening sinematik (Phase 1–3) -> pullback kamera -> hero portfolio.
  *
  * Prinsip: portfolio TIDAK PERNAH bergantung pada 3D. Kalau WebGL tidak ada,
  * aset gagal, GPU error, atau loading terlalu lama, halaman tetap terbuka
@@ -20,7 +20,7 @@ const root = document.documentElement;
 const $ = (id) => document.getElementById(id);
 const hero = $('hero');
 const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
-const LOAD_TIMEOUT = 20000;              // lebih dari ini: buka portfolio, 3D menyusul
+const LOAD_TIMEOUT = 15000;              // lebih dari ini: buka portfolio, 3D menyusul
 
 initNavigation();
 initPortfolioUI();
@@ -30,17 +30,12 @@ const intro = root.classList.contains('intro');
 let cine = null;
 
 /* ------------------------------------------------------------ loading */
+// Tidak ada loading screen visual: aset 3D dimuat di background sementara
+// pengunjung melihat latar bintang ringan (CSS, .hero-boot). Progres NYATA tetap
+// dicatat (window.portfolioLoad + data-load di #hero) untuk debugging & QA.
 const loader = {
-  el: $('loader'), status: $('loaderStatus'), bar: $('loaderBar'), count: $('loaderCount'),
   parts: { import: 0, saturn: 0, saturnTotal: 3, ship: 0, shipTotal: 7, mission: 0, done: 0 },
-  labels: {
-    import: 'Initializing space environment…',
-    space: 'Initializing space environment…',
-    saturn: 'Loading Saturn system…',
-    ship: 'Loading spacecraft…',
-    mission: 'Preparing mission…',
-    done: 'Mission ready',
-  },
+  stage: 'start', lastError: null,
   set(stage, info = {}) {
     const p = this.parts;
     if (stage === 'import') p.import = 1;
@@ -48,15 +43,15 @@ const loader = {
     if (stage === 'ship') { p.ship = info.loaded; p.shipTotal = info.total; }
     if (stage === 'mission') { p.saturn = p.saturnTotal; p.ship = p.shipTotal; }
     if (stage === 'done') { p.mission = 1; p.done = 1; }
-    const total = 1 + p.saturnTotal + p.shipTotal + 2;
-    const done = p.import + p.saturn + p.ship + p.mission + p.done;
-    if (this.labels[stage]) this.status.textContent = this.labels[stage];
-    this.bar.style.transform = `scaleX(${(done / total).toFixed(3)})`;
-    this.count.textContent = `${done} / ${total} langkah`;
+    this.stage = stage;
+    this.total = 1 + p.saturnTotal + p.shipTotal + 2;
+    this.done = p.import + p.saturn + p.ship + p.mission + p.done;
+    hero.dataset.load = `${this.done}/${this.total}`;
   },
-  error(msg) { this.el.classList.add('is-error'); this.status.textContent = msg; },
+  error(msg) { this.lastError = msg; console.warn('[Portfolio]', msg); },
   hide() { root.classList.add('loaded'); },
 };
+window.portfolioLoad = loader;
 
 /* -------------------------------------------------------------- audio */
 const audio = createSpaceAudio();
@@ -100,8 +95,8 @@ async function boot() {
 
   const slow = setTimeout(() => {
     if (cine) return;
-    loader.error('Koneksi lambat — membuka portfolio…');
-    setTimeout(skipIntro, 900);
+    loader.error('Koneksi lambat — membuka portfolio, scene 3D menyusul');
+    skipIntro();
   }, LOAD_TIMEOUT);
 
   try {
@@ -115,7 +110,7 @@ async function boot() {
       extraTracks: [heroTracks],
       endTime: HERO_END,
       startAt: started ? HERO_END : 0,
-      autoplay: false,                   // diputar setelah loading screen menghilang
+      autoplay: false,                   // diputar begitu aset minimum siap (canvas fade-in dari latar bintang)
       skyAnchor: SKY_ANCHOR,
       onProgress: (stage, info) => loader.set(stage, info),
       onUpdate: (e) => transition.update(e),
@@ -124,8 +119,9 @@ async function boot() {
   } catch (err) {
     clearTimeout(slow);
     console.error('[Portfolio] Scene 3D tidak bisa dimuat, pakai latar statis.', err);
+    soundBtn.hidden = true;
     loader.error('Scene 3D tidak tersedia — membuka portfolio…');
-    setTimeout(() => { loader.hide(); transition.fallback(); }, intro ? 1100 : 0);
+    loader.hide(); transition.fallback();
     return;
   }
   clearTimeout(slow);
@@ -140,7 +136,7 @@ async function boot() {
     loader.hide();
   } else {
     loader.hide();
-    setTimeout(() => { if (!transition.skipping && !root.classList.contains('skipped')) cine.play(); }, 650);
+    setTimeout(() => { if (!transition.skipping && !root.classList.contains('skipped')) cine.play(); }, 250);
   }
 
   // Audio ikut jam timeline yang sama

@@ -158,6 +158,7 @@
 
   <!-- 1. Hero — panggung 3D (opening sinematik Phase 1–3 berakhir di sini) -->
   <section id="hero" class="hero" aria-labelledby="heroTitle" aria-busy="true" tabindex="-1">
+    <div class="hero-boot" aria-hidden="true"></div>
     <div id="cosmos" class="hero-stage" aria-hidden="true"></div>
     <div class="hero-fallback" aria-hidden="true"><img src="assets/hero-fallback.jpg" alt="" width="1584" height="1000" loading="lazy" decoding="async"></div>
     <div id="haze" class="cine-haze" aria-hidden="true"></div>
@@ -166,14 +167,6 @@
       <p class="intro-caption"><span>Titan Mission</span><b id="introNum">01</b><span>/ 07 ·</span><span id="introName">Mission Departure</span></p>
     </div>
     <div class="skip-veil" aria-hidden="true"></div>
-
-    <!-- Loading screen: progres dihitung dari langkah & file yang benar-benar selesai dimuat -->
-    <div id="loader" class="loader" role="status" aria-live="polite">
-      <p class="loader-name">Richky Rifadi</p>
-      <p class="loader-status" id="loaderStatus">Initializing space environment…</p>
-      <div class="loader-bar" aria-hidden="true"><i id="loaderBar"></i></div>
-      <p class="loader-count" id="loaderCount">0 / 13 langkah</p>
-    </div>
 
     <!-- Kontrol opening -->
     <button id="skipIntro" type="button" class="intro-btn skip-btn" aria-label="Lewati intro dan langsung ke portfolio">

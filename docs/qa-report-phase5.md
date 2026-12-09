@@ -28,7 +28,10 @@ Yang sudah berfungsi sejak fase sebelumnya dan diverifikasi ulang: perjalanan si
 
 | Uji | Hasil |
 |---|---|
-| Loading screen | Status berganti sesuai langkah nyata; berakhir `13 / 13 langkah`, lalu memudar. ±0,6–3 dtk di server lokal |
+| Buka pertama (revisi: tanpa loading screen) | Tidak ada elemen/teks loading di halaman. Detik 0: latar bintang + Skip + Suara. Scene siap ±3,5 dtk (SwiftShader, server lokal), opening mulai ±0,2 dtk sesudahnya dengan crossfade. Opening jalan sampai 33,4, scroll terbuka, konten tidak lagi `inert`, tanpa error |
+| Aset lambat (tekstur ditunda 3 dtk) | Latar bintang tetap tampil (progres 1/13), lalu opening jalan normal |
+| Semua tekstur diblok | Opening tetap jalan (kapal & planet warna polos), hanya warning |
+| Modul kapal gagal dimuat | Gambar statis + portfolio terbuka, scroll bisa, tombol Suara disembunyikan |
 | Opening diputar sampai selesai | Lulus (diuji di Phase 4 tanpa seek; Phase 5 diuji dengan seek per scene) |
 | Skip Intro di tengah opening (detik 8) | Waktu = 33,4, `playing=false`, judul terlihat, scroll terbuka, tombol Skip tersembunyi, `aria-busy=false`, fokus ke hero, tanpa error |
 | Klik Skip dua kali | Tidak ada efek ganda |

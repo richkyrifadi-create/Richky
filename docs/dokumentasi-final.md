@@ -15,7 +15,7 @@ favicon.svg, favicon-32.png, apple-touch-icon.png
 foto.jpg, tugas/, pengalaman/, projects/   foto & gambar konten (milik Richky)
 css/
   tailwind.css              hasil build Tailwind (JANGAN diedit manual)
-  intro.css                 panggung 3D, loading screen, Skip Intro, tombol suara, kabut
+  intro.css                 panggung 3D, latar awal (.hero-boot), Skip Intro, tombol suara, kabut
   portfolio.css             hero, tombol, header, reveal, skip-link, responsive hero
 js/
   main.js                   entry point: loading, skip, audio, fallback, hemat render
@@ -48,7 +48,7 @@ docs/                       dokumentasi
 | File | Fungsi |
 |---|---|
 | `index.html` | Konten portfolio (semua teks ada di sini), script kecil di `<head>` yang memilih mode pembuka sebelum halaman tampil |
-| `js/main.js` | Menyalakan navigasi, loading screen, Skip Intro, audio, memuat scene 3D, fallback, dan mematikan render saat hero tidak terlihat |
+| `js/main.js` | Menyalakan navigasi, pemuatan aset di background, Skip Intro, audio, memuat scene 3D, fallback, dan mematikan render saat hero tidak terlihat |
 | `js/cinematic.js` | Satu-satunya pintu ke scene 3D. API: `play()`, `pause()`, `seek(detik)`, `time`, `setActive()`, `finalCamera`, `dispose()` |
 | `js/transition/landing-transition.js` | Angka-angka transisi: `HERO_END`, `REVEAL` (urutan UI), `heroTracks()` (kamera), `SKY_ANCHOR` (posisi Saturnus) |
 | `js/animation/storyboard.js` | Semua waktu scene, jalur kapal, kecepatan, jumlah partikel |
@@ -56,7 +56,7 @@ docs/                       dokumentasi
 ## 3. Sistem Skip Intro
 
 - Tombol **Skip Intro**: kanan atas di desktop, kanan bawah di HP (mudah dijangkau jempol). Tombol `Esc` juga bisa.
-- Tombol sudah muncul sejak loading screen.
+- Tombol sudah muncul sejak detik pertama, saat aset masih dimuat di background.
 - Cara kerja (`transition.skip()` + `jumpToHero()` di `main.js`):
   1. Tirai navy tipis menutup layar selama ±0,35 detik (disengaja, menutupi lompatan kamera).
   2. Jam timeline dihentikan (`cine.pause()`). GSAP tidak punya tween yang berjalan sendiri: timeline selalu digerakkan dari jam ini, jadi tidak ada animasi "nyangkut".
@@ -67,15 +67,16 @@ docs/                       dokumentasi
 - Skip saat masih loading: portfolio langsung tampil dengan gambar diam, dan scene 3D menyusul (langsung di komposisi hero) begitu siap.
 - Tombol hilang otomatis saat bagian reveal dimulai (detik 29).
 
-## 4. Sistem loading
+## 4. Sistem loading (tanpa loading screen)
 
-- Layar: nama RICHKY RIFADI, status, garis progres, dan hitungan langkah.
-- Progres **nyata** dari 13 langkah: modul 3D terunduh (1), tekstur Saturnus/Titan (3, dari `THREE.DefaultLoadingManager`), tekstur kapal (7, dari LoadingManager kapal), stage misi dibuat (1), shader dikompilasi (1). Tidak ada persentase buatan.
-- Status: `Initializing space environment…` → `Loading Saturn system…` → `Loading spacecraft…` → `Preparing mission…` → `Mission ready`.
+- **Tidak ada layar loading.** Begitu website dibuka, pengunjung langsung melihat panggung opening: latar ruang angkasa ringan (`.hero-boot`, CSS + SVG bintang inline, tanpa file tambahan), letterbox, tombol Skip Intro, dan tombol Suara.
+- Semua aset 3D (three.js, Saturnus, Titan, kapal, tekstur) dimuat **asynchronous di background** lewat `import()` dinamis dan LoadingManager.
+- Opening baru diputar setelah aset minimum siap (scene Saturnus dibuat, kapal dibuat, shader dikompilasi). Canvas lalu crossfade 1,4 dtk dari latar bintang, jadi tidak pernah terlihat scene kosong atau objek setengah jadi.
+- Progres **nyata** tetap dicatat (13 langkah: modul 3D 1, tekstur Saturnus/Titan 3, tekstur kapal 7, stage misi 1, shader 1), tidak ditampilkan ke pengunjung. Untuk debugging: `window.portfolioLoad` dan atribut `data-load` di `#hero`.
 - Error handling:
   - Tekstur gagal → diganti warna polos (Phase 1/2), opening tetap jalan.
-  - Modul 3D gagal → pesan singkat, lalu portfolio dibuka dengan latar statis.
-  - Lebih dari 20 detik → "Koneksi lambat — membuka portfolio…", lalu skip otomatis.
+  - Modul 3D / kapal gagal dimuat → gambar latar statis (`assets/hero-fallback.jpg`) dan portfolio langsung terbuka.
+  - Lebih dari 15 detik → intro dilewati otomatis, portfolio terbuka dengan gambar statis, scene 3D menyusul di komposisi hero.
   - `js/main.js` sama sekali tidak jalan → pengaman di `<head>` membuka portfolio setelah 8 detik.
 
 ## 5. Sistem audio
