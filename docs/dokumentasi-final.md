@@ -64,6 +64,7 @@ docs/                       dokumentasi
   4. Tirai dibuka. Logo, navbar, nama, dan tombol muncul berurutan dalam ±1 detik.
   5. Scroll & navigasi aktif, dan fokus keyboard dipindah ke hero.
 - Pengaman tabrakan: skip hanya jalan **sekali** (klik ganda diabaikan), diabaikan kalau hero sudah selesai, dan frame timeline lama diabaikan selama tirai menutup.
+- Scroll (wheel, swipe ke atas, PageDown/Space/panah bawah) selama opening = Skip Intro, jadi halaman tidak pernah terasa macet.
 - Skip saat masih loading: portfolio langsung tampil dengan gambar diam, dan scene 3D menyusul (langsung di komposisi hero) begitu siap.
 - Tombol hilang otomatis saat bagian reveal dimulai (detik 29).
 

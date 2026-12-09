@@ -81,9 +81,23 @@ function skipIntro() {
   }
 }
 $('skipIntro').addEventListener('click', skipIntro);
+const SCROLL_KEYS = ['ArrowDown', 'PageDown', 'End', ' ', 'Spacebar'];
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && root.classList.contains('intro-lock')) skipIntro();
+  if (!root.classList.contains('intro-lock')) return;
+  if (e.key === 'Escape') skipIntro();
+  // Pengunjung mencoba scroll pakai keyboard: anggap ingin langsung ke portfolio
+  else if (SCROLL_KEYS.includes(e.key) && !e.target.closest?.('button, a, input, textarea')) { e.preventDefault(); skipIntro(); }
 });
+// Scroll (mouse wheel / trackpad / swipe ke atas) selama opening = Skip Intro.
+// Jadi halaman tidak pernah terasa "macet"; opening tetap bisa ditonton tanpa menyentuh apa pun.
+let touchY = null;
+const scrollIntent = () => { if (root.classList.contains('intro-lock')) skipIntro(); };
+window.addEventListener('wheel', (e) => { if (e.deltaY > 8) scrollIntent(); }, { passive: true });
+window.addEventListener('touchstart', (e) => { touchY = e.touches[0]?.clientY ?? null; }, { passive: true });
+window.addEventListener('touchmove', (e) => {
+  const y = e.touches[0]?.clientY;
+  if (touchY != null && y != null && touchY - y > 40) { touchY = null; scrollIntent(); }
+}, { passive: true });
 
 /* ---------------------------------------------------------------- boot */
 async function boot() {
