@@ -42,7 +42,7 @@ export function initNavigation() {
 
   // Header: transparan di atas hero, solid setelah lewat
   const hero = document.getElementById('hero');
-  const onScroll = () => header.classList.toggle('is-solid', window.scrollY > Math.max(40, hero.offsetHeight - 120));
+  const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 40);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
