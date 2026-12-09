@@ -1,0 +1,112 @@
+/* portfolio.css — gaya portfolio (Tailwind tetap dipakai untuk utilitas).
+ * Berisi: helper lama dari <style> inline, header transparan, hero,
+ * sistem reveal bertahap, dan status link navigasi aktif. */
+
+.text-stroke { -webkit-text-stroke: 1px rgba(232, 234, 240, 0.28); color: transparent; }
+.icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+:focus-visible { outline: 2px solid var(--saturn-gold); outline-offset: 3px; }
+.skip-link {
+  position: fixed; left: 16px; top: 12px; z-index: 100; transform: translateY(-200%);
+  padding: .75rem 1rem; background: var(--saturn-gold); color: var(--space-black);
+  font: 500 .75rem/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase;
+}
+.skip-link:focus { transform: none; }
+html.intro-lock .skip-link { display: none; }
+
+/* ---------- Header ---------- */
+#siteHeader { transition: background-color .5s ease, border-color .5s ease, backdrop-filter .5s ease; }
+#siteHeader:not(.is-solid) { background-color: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+header nav a[aria-current="true"], .footer-nav a[aria-current="true"] { color: var(--saturn-gold); }
+.menu-link[aria-current="true"] { color: var(--saturn-gold); }
+
+/* ---------- Hero ---------- */
+.hero-content {
+  position: relative; z-index: 4; height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 5rem; padding-bottom: 4rem;
+}
+.hero-copy { max-width: min(40rem, 52vw); display: flex; flex-direction: column; gap: 1.5rem; }
+.hero-kicker { font: 500 .75rem/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--saturn-gold); }
+.hero-title {
+  font-weight: 800; text-transform: uppercase; letter-spacing: -0.04em; line-height: .86;
+  font-size: clamp(3.2rem, 8.4vw, 8.75rem); color: var(--soft-white);
+  text-shadow: 0 2px 30px rgba(3, 6, 11, 0.35);
+}
+.hero-title span { color: var(--saturn-gold); }
+.hero-tagline { font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 500; color: var(--soft-white); letter-spacing: -0.01em; line-height: 1.3; }
+.hero-intro { font-size: clamp(1rem, 1.15vw, 1.125rem); line-height: 1.7; color: rgba(232, 234, 240, 0.78); max-width: 34rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: 0 1.4rem;
+  font: 500 .75rem/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn-primary { background: var(--saturn-gold); color: var(--space-black); }
+.btn-primary:hover { background: var(--soft-white); }
+.btn-ghost { border: 1px solid rgba(232, 234, 240, 0.35); color: var(--soft-white); background: rgba(8, 13, 24, 0.35); }
+.btn-ghost:hover { border-color: var(--saturn-gold); color: var(--saturn-gold); }
+.hero-status { display: inline-flex; align-items: center; gap: .6rem; font: .75rem/1.4 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; color: rgba(232, 234, 240, 0.6); }
+.hero-status .dot { width: .5rem; height: .5rem; border-radius: 999px; background: #34D399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18); flex: none; }
+.hero-scroll {
+  position: absolute; z-index: 4; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: grid; justify-items: center; gap: .6rem;
+  font: 500 .6875rem/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; color: rgba(232, 234, 240, 0.55);
+}
+.hero-scroll i { width: 1px; height: 36px; background: linear-gradient(var(--saturn-gold), transparent); }
+
+/* Portrait / HP: teks di atas, kapal di bawah */
+@media (max-aspect-ratio: 1/1) {
+  .hero-content { justify-content: flex-start; padding-top: calc(6.25rem + env(safe-area-inset-top)); }
+  .hero-copy { max-width: 36rem; gap: 1.1rem; }
+  .hero-title { font-size: clamp(3rem, 15vw, 6rem); }
+  .hero-scroll { display: none; }
+}
+@media (max-width: 640px) {
+  .hero-copy { gap: .9rem; }
+  .hero-title { font-size: clamp(2.75rem, 14vw, 4.5rem); }
+  .hero-tagline { font-size: 1.05rem; }
+  .hero-intro { font-size: .9375rem; line-height: 1.6; }
+  .hero-cta { gap: .5rem; margin-top: .25rem; }
+  .btn { min-height: 44px; padding: 0 1rem; font-size: .6875rem; letter-spacing: .12em; }
+  .hero-status { display: none; }
+}
+@media (max-height: 600px) and (max-aspect-ratio: 1/1) {
+  .hero-intro { display: none; }
+}
+
+/* ---------- Reveal bertahap (hanya saat opening diputar) ---------- */
+html.intro [data-reveal] { opacity: 0; transform: translateY(14px); }
+html.intro [data-reveal].is-in {
+  opacity: 1; transform: none;
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+html.intro #siteHeader [data-reveal] { transform: translateY(-8px); }
+html.intro #siteHeader [data-reveal].is-in { transform: none; }
+/* Skip Intro: urutan reveal yang sama, tapi dipadatkan (±1 detik) */
+html.skipped [data-reveal].is-in { transition-duration: .7s, .8s; }
+html.skipped [data-reveal="nav"] { transition-delay: .12s; }
+html.skipped [data-reveal="title"] { transition-delay: .22s; }
+html.skipped [data-reveal="intro"] { transition-delay: .36s; }
+html.skipped [data-reveal="cta"] { transition-delay: .5s; }
+html.skipped [data-reveal="decor"] { transition-delay: .64s; }
+/* elemen yang belum muncul tidak bisa diklik / di-tab */
+html.intro [data-reveal]:not(.is-in) { pointer-events: none; visibility: hidden; transition: opacity 1s ease, visibility 0s 1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+#hero:focus { outline: none; }
+
+/* HP landscape / layar sangat pendek: komposisi khusus, bukan desktop yang dikecilkan */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .hero { min-height: 0; }
+  .hero-content { padding-top: 4.75rem; padding-bottom: 1rem; }
+  .hero-copy { gap: .6rem; max-width: 52vw; }
+  .hero-kicker, .hero-intro, .hero-status, .hero-scroll { display: none; }
+  .hero-title { font-size: clamp(2.2rem, 13vh, 3.6rem); }
+  .hero-tagline { font-size: 1rem; }
+  .btn { min-height: 44px; padding: 0 1rem; font-size: .6875rem; }
+}

@@ -1,0 +1,143 @@
+/* intro.css — Phase 4: panggung 3D di dalam hero + lapisan opening sinematik.
+ * Canvas ada di DALAM section hero (bukan halaman terpisah). Saat opening,
+ * hero memenuhi layar dan scroll dikunci; setelah itu canvas jadi latar hero. */
+
+:root {
+  --space-black: #03060B;
+  --deep-navy: #080D18;
+  --dark-blue: #111B2C;
+  --saturn-gold: #C8A46B;
+  --muted-orange: #C9824D;
+  --soft-white: #E8EAF0;
+}
+
+.hero {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--space-black);
+  isolation: isolate;
+}
+
+/* Kanvas 3D */
+.hero-stage { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 1.4s ease; }
+.cine-ready .hero-stage { opacity: 1; }
+.hero-stage canvas { display: block; width: 100%; height: 100%; }
+
+/* Latar statis kalau WebGL tidak ada / scene gagal dimuat */
+.hero-fallback { position: absolute; inset: 0; z-index: 0; display: none; }
+.hero-fallback img { width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%; }
+.no-webgl .hero-fallback, .cine-failed .hero-fallback { display: block; }
+/* Tanpa intro (reduced motion, deep link, skip saat loading): tampilkan gambar diam
+   dulu, lalu scene 3D muncul (crossfade) begitu siap */
+html:not(.intro):not(.cine-ready) .hero-fallback, html.skipped:not(.cine-ready) .hero-fallback { display: block; }
+
+/* Kabut atmosfer Titan (dikendalikan timeline Phase 3) */
+.cine-haze {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(120% 90% at 50% 55%, rgba(214, 160, 104, 0.95), rgba(150, 98, 56, 1) 70%), #8A5A33;
+  will-change: opacity;
+}
+
+/* Gradasi supaya teks hero terbaca + menyatu ke section berikutnya */
+.hero-shade {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 13, 24, 0.86) 0%, rgba(8, 13, 24, 0.62) 30%, rgba(8, 13, 24, 0.12) 58%, rgba(8, 13, 24, 0) 70%),
+    linear-gradient(0deg, var(--deep-navy) 0%, rgba(8, 13, 24, 0) 24%),
+    linear-gradient(180deg, rgba(8, 13, 24, 0.55) 0%, rgba(8, 13, 24, 0) 18%);
+  opacity: 1;
+  transition: opacity 2.4s ease;
+}
+.intro .hero.is-cinema .hero-shade { opacity: 0; }
+@media (max-aspect-ratio: 1/1) {
+  .hero-shade {
+    background:
+      linear-gradient(105deg, rgba(8, 13, 24, 0.72) 0%, rgba(8, 13, 24, 0.35) 55%, rgba(8, 13, 24, 0) 80%),
+      linear-gradient(180deg, rgba(8, 13, 24, 0.55) 0%, rgba(8, 13, 24, 0.45) 45%, rgba(8, 13, 24, 0) 66%),
+      linear-gradient(0deg, var(--deep-navy) 0%, rgba(8, 13, 24, 0) 16%);
+  }
+}
+
+/* Lapisan opening: letterbox + keterangan scene */
+.intro-chrome { position: absolute; inset: 0; z-index: 3; pointer-events: none; display: none; }
+.intro .intro-chrome { display: block; }
+.intro-chrome::before, .intro-chrome::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 6vh; background: var(--space-black);
+  transition: transform 1.6s cubic-bezier(.6, 0, .2, 1);
+}
+.intro-chrome::before { top: 0; }
+.intro-chrome::after { bottom: 0; }
+.hero.is-revealed .intro-chrome::before { transform: translateY(-100%); }
+.hero.is-revealed .intro-chrome::after { transform: translateY(100%); }
+@media (max-aspect-ratio: 1/1) { .intro-chrome::before, .intro-chrome::after { height: 0; } }
+
+.intro-caption {
+  position: absolute; left: clamp(16px, 3vw, 40px); top: calc(6vh + 18px);
+  display: flex; align-items: center; gap: 10px;
+  font: 500 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(232, 234, 240, 0.6);
+  opacity: 0; transition: opacity 1s ease;
+}
+.cine-ready .hero.is-cinema .intro-caption { opacity: 1; }
+.intro-caption b { color: var(--saturn-gold); font-weight: 500; }
+@media (max-aspect-ratio: 1/1) { .intro-caption { top: calc(22px + env(safe-area-inset-top)); } }
+
+/* Scroll dikunci selama opening */
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+
+/* ---------- Latar awal (pengganti loading screen) ----------
+   Tidak ada layar loading: selama aset 3D dimuat di background, pengunjung
+   langsung melihat ruang angkasa ringan (CSS murni, tanpa file). Begitu scene
+   siap, canvas crossfade di atasnya dan opening langsung berjalan. */
+.hero-boot {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; display: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' fill='%23E8EAF0'%3E%3Ccircle cx='155' cy='72' r='0.6' fill-opacity='0.39'/%3E%3Ccircle cx='257' cy='176' r='0.6' fill-opacity='0.85'/%3E%3Ccircle cx='103' cy='41' r='1.0' fill-opacity='0.39'/%3E%3Ccircle cx='44' cy='204' r='1.2' fill-opacity='0.42'/%3E%3Ccircle cx='107' cy='301' r='0.6' fill-opacity='0.67'/%3E%3Ccircle cx='190' cy='469' r='0.6' fill-opacity='0.66'/%3E%3Ccircle cx='64' cy='201' r='1.2' fill-opacity='0.41'/%3E%3Ccircle cx='148' cy='392' r='0.7' fill-opacity='0.41'/%3E%3Ccircle cx='274' cy='90' r='0.6' fill-opacity='0.65'/%3E%3Ccircle cx='30' cy='29' r='0.7' fill-opacity='0.62'/%3E%3Ccircle cx='255' cy='373' r='1.0' fill-opacity='0.67'/%3E%3Ccircle cx='218' cy='144' r='0.7' fill-opacity='0.73'/%3E%3Ccircle cx='117' cy='276' r='1.2' fill-opacity='0.62'/%3E%3Ccircle cx='165' cy='215' r='1.2' fill-opacity='0.89'/%3E%3Ccircle cx='57' cy='201' r='0.8' fill-opacity='0.43'/%3E%3Ccircle cx='235' cy='19' r='0.6' fill-opacity='0.77'/%3E%3Ccircle cx='275' cy='420' r='0.8' fill-opacity='0.54'/%3E%3Ccircle cx='168' cy='238' r='1.0' fill-opacity='0.39'/%3E%3Ccircle cx='45' cy='130' r='0.6' fill-opacity='0.38'/%3E%3Ccircle cx='337' cy='311' r='1.0' fill-opacity='0.51'/%3E%3Ccircle cx='185' cy='321' r='0.6' fill-opacity='0.87'/%3E%3Ccircle cx='171' cy='293' r='1.0' fill-opacity='0.38'/%3E%3Ccircle cx='369' cy='62' r='0.7' fill-opacity='0.57'/%3E%3Ccircle cx='440' cy='238' r='0.7' fill-opacity='0.60'/%3E%3Ccircle cx='264' cy='424' r='1.0' fill-opacity='0.83'/%3E%3Ccircle cx='134' cy='199' r='0.8' fill-opacity='0.73'/%3E%3Ccircle cx='183' cy='111' r='0.6' fill-opacity='0.45'/%3E%3Ccircle cx='111' cy='112' r='1.0' fill-opacity='0.81'/%3E%3Ccircle cx='88' cy='135' r='0.7' fill-opacity='0.58'/%3E%3Ccircle cx='177' cy='272' r='0.7' fill-opacity='0.73'/%3E%3Ccircle cx='247' cy='296' r='0.6' fill-opacity='0.60'/%3E%3Ccircle cx='418' cy='457' r='1.2' fill-opacity='0.57'/%3E%3Ccircle cx='192' cy='50' r='1.0' fill-opacity='0.38'/%3E%3Ccircle cx='32' cy='100' r='0.7' fill-opacity='0.41'/%3E%3C/svg%3E") 0 0 / 480px 480px repeat,
+    radial-gradient(60% 55% at 78% 40%, rgba(200, 164, 107, .07), transparent 70%),
+    radial-gradient(90% 80% at 50% 50%, #0A1220 0%, var(--space-black) 75%);
+}
+.intro .hero-boot { display: block; }
+
+/* ---------- Tombol Skip Intro & Suara ---------- */
+.intro-btn {
+  position: absolute; z-index: 7; display: none; align-items: center; gap: .55rem;
+  min-height: 44px; padding: 0 1rem; border: 1px solid rgba(232, 234, 240, 0.28); border-radius: 2px;
+  background: rgba(3, 6, 11, 0.42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: rgba(232, 234, 240, 0.86); cursor: pointer;
+  font: 500 11px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase;
+  transition: border-color .25s ease, color .25s ease, background-color .25s ease, opacity .6s ease;
+}
+.intro-btn:hover { border-color: var(--saturn-gold); color: var(--saturn-gold); }
+.intro-btn:active { background: rgba(200, 164, 107, 0.16); }
+.intro .skip-btn { display: inline-flex; }
+.skip-btn {
+  top: calc(6vh + 10px); right: clamp(16px, 3vw, 40px);
+}
+.hero.is-revealed .skip-btn, html.skipped .skip-btn { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
+.sound-btn { left: clamp(16px, 3vw, 40px); bottom: calc(6vh + 14px); padding: 0 .85rem; }
+.sound-btn:not([hidden]) { display: inline-flex; }
+.sound-btn[aria-pressed="true"] { color: var(--saturn-gold); border-color: rgba(200, 164, 107, 0.6); }
+.sound-btn .sound-on { display: none; }
+.sound-btn[aria-pressed="true"] .sound-on { display: block; }
+.sound-btn[aria-pressed="true"] .sound-off { display: none; }
+.hero.is-revealed .sound-btn { bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+@media (max-aspect-ratio: 1/1) {
+  .skip-btn { top: auto; bottom: calc(18px + env(safe-area-inset-bottom)); right: 16px; }
+  .sound-btn { bottom: calc(18px + env(safe-area-inset-bottom)); left: 16px; }
+}
+
+/* Tirai singkat saat Skip: menutupi lompatan kamera (disengaja, ±0,35 dtk) */
+.skip-veil { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: var(--deep-navy); transition: opacity .35s ease; }
+.hero.is-skipping .skip-veil { opacity: 1; }
+.hero.is-skip-done .skip-veil { transition: opacity 1s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage, .hero-shade, .intro-chrome::before, .intro-chrome::after, .skip-veil { transition: none; }
+}
+
+/* Header transparan tidak boleh "menelan" klik tombol Skip selama opening */
+html.intro-lock #siteHeader { pointer-events: none; }

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TES-01 Spacecraft — Preview Phase 2 · Richky Rifadi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03060B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/spacecraft-preview.css">
+<script type="importmap">
+  { "imports": {
+      "three": "./js/vendor/three.module.min.js",
+      "three/addons/": "./js/vendor/addons/"
+  } }
+</script>
+</head>
+<body>
+<main class="sp-stage" id="stage" data-state="loading">
+  <div class="sp-gl" id="gl"></div>
+
+  <header class="sp-head">
+    <p class="sp-kicker"><span class="sp-dot" aria-hidden="true"></span>Titan Exploration Spacecraft</p>
+    <p class="sp-sub">TES-01 · Preview model Phase 2 · seret untuk memutar, scroll/pinch untuk zoom</p>
+  </header>
+
+  <aside class="sp-stats" id="stats" aria-live="polite"></aside>
+
+  <details class="sp-tree">
+    <summary>Struktur model</summary>
+    <pre id="tree"></pre>
+  </details>
+
+  <nav class="sp-bar" aria-label="Sudut kamera">
+    <div class="sp-views" id="views"></div>
+    <div class="sp-tools">
+      <button type="button" id="gearBtn" aria-pressed="true">Gear: turun</button>
+      <a href="spacecraft-scene.html" class="sp-link">Scene Saturnus →</a>
+    </div>
+  </nav>
+
+  <p class="sp-loader">Merakit spacecraft…</p>
+  <p class="sp-fallback">Browser ini tidak mendukung WebGL 2, preview 3D tidak bisa ditampilkan.</p>
+</main>
+
+<script type="module">
+  import { bootPreview, VIEWS } from './js/spacecraft-preview.js';
+  const stage = document.getElementById('stage');
+  const viewsEl = document.getElementById('views');
+  const buttons = {};
+  const ui = {
+    stage,
+    setActiveView(key) { for (const [k, b] of Object.entries(buttons)) b.setAttribute('aria-pressed', String(k === key)); },
+    setStats(s) {
+      const fmt = (n) => n.toLocaleString('id-ID');
+      document.getElementById('stats').innerHTML =
+        `<p><span>Segitiga</span><b>${fmt(s.triangles)}</b></p>` +
+        `<p><span>Draw call</span><b>${s.drawCalls}</b></p>` +
+        `<p><span>Material</span><b>${s.materials}</b></p>` +
+        `<p><span>Tekstur</span><b>${s.textures}</b></p>` +
+        `<p><span>Ukuran</span><b>${s.size.z.toFixed(1)} × ${s.size.x.toFixed(1)} m</b></p>` +
+        `<p><span>Detail</span><b>${s.detail}${s.shadows ? ' + shadow' : ''}</b></p>` +
+        `<p><span>Waktu muat</span><b>${s.loadMs} ms</b></p>`;
+    },
+    setHierarchy(root) {
+      const lines = [];
+      const walk = (o, depth) => {
+        if (o.isMesh || o.isSprite) return;
+        lines.push('  '.repeat(depth) + o.name);
+        o.children.forEach((c) => walk(c, depth + 1));
+      };
+      walk(root, 0);
+      document.getElementById('tree').textContent = lines.join('\n');
+    },
+  };
+
+  boot();
+  async function boot() {
+    try {
+      const app = await bootPreview({ container: document.getElementById('gl'), ui });
+      if (!app) return;
+      for (const [key, v] of Object.entries(VIEWS)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = v.label;
+        b.addEventListener('click', () => app.setView(key));
+        buttons[key] = b;
+        viewsEl.appendChild(b);
+      }
+      ui.setActiveView('threeQuarter');
+      const gearBtn = document.getElementById('gearBtn');
+      gearBtn.addEventListener('click', () => {
+        const on = gearBtn.getAttribute('aria-pressed') !== 'true';
+        gearBtn.setAttribute('aria-pressed', String(on));
+        gearBtn.textContent = on ? 'Gear: turun' : 'Gear: naik';
+        app.setGear(on);
+      });
+      window.spacecraftPreview = app;
+    } catch (e) {
+      console.error('[SpacecraftPreview]', e);
+      stage.dataset.state = 'fallback';
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+/* mission.css — identitas visual "Space Exploration · Personal Crew Portfolio".
+ * Lapisan tipis di atas Tailwind + portfolio.css: label misi, koordinat, garis
+ * orbit, starfield halus, dan Astronaut Crew ID card. Dekorasi sengaja sedikit
+ * dan aria-hidden; konten tetap yang utama. Tanpa library dan tanpa file gambar. */
+
+:root {
+  --deep-navy: #080D18;
+  --midnight: #101827;
+  --saturn-gold: #C9A66B;
+  --ice-blue: #8FAFC7;
+  --soft-white: #F3F4F6;
+  --muted: #8A94A6;
+  --line: rgba(143, 175, 199, 0.14);
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---------- Starfield halus (melanjutkan langit opening) ---------- */
+.starfield {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' fill='%23F3F4F6'%3E%3Ccircle cx='38' cy='62' r='.7' fill-opacity='.5'/%3E%3Ccircle cx='121' cy='310' r='.6' fill-opacity='.35'/%3E%3Ccircle cx='190' cy='140' r='.9' fill-opacity='.55'/%3E%3Ccircle cx='262' cy='452' r='.6' fill-opacity='.4'/%3E%3Ccircle cx='331' cy='88' r='.7' fill-opacity='.45'/%3E%3Ccircle cx='402' cy='262' r='1' fill-opacity='.6'/%3E%3Ccircle cx='470' cy='398' r='.6' fill-opacity='.35'/%3E%3Ccircle cx='88' cy='470' r='.8' fill-opacity='.45'/%3E%3Ccircle cx='228' cy='236' r='.5' fill-opacity='.3'/%3E%3Ccircle cx='494' cy='36' r='.7' fill-opacity='.4'/%3E%3Ccircle cx='356' cy='360' r='.5' fill-opacity='.3'/%3E%3Ccircle cx='14' cy='214' r='.6' fill-opacity='.35'/%3E%3C/svg%3E");
+  background-size: 520px 520px;
+  opacity: .55;
+}
+
+/* ---------- Label misi & koordinat ---------- */
+.mission-kicker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem;
+  font: 400 .75rem/1.2 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+}
+.mission-kicker b { font-weight: 400; color: var(--saturn-gold); }
+.mission-kicker i { font-style: normal; color: var(--ice-blue); }
+.mission-kicker .mk-rule { width: 2.5rem; height: 1px; background: linear-gradient(90deg, var(--saturn-gold), transparent); }
+.mission-coord {
+  display: inline-flex; align-items: center; gap: .6rem; margin-bottom: .9rem;
+  font: 400 .6875rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: rgba(143, 175, 199, .75);
+}
+.mission-coord::before { content: ''; width: .5rem; height: .5rem; border: 1px solid currentColor; transform: rotate(45deg); }
+@media (max-width: 639px) { .mission-coord { display: none; } }
+
+/* Sudut penanda teknis pada kepala section */
+.mission-head { position: relative; }
+.mission-head::before {
+  content: ''; position: absolute; left: 0; top: -1.75rem; width: 10px; height: 10px; pointer-events: none;
+  border-top: 1px solid rgba(201, 166, 107, .55); border-left: 1px solid rgba(201, 166, 107, .55);
+}
+
+/* Garis orbit dekoratif (SVG inline, aria-hidden) */
+.orbit-deco { position: absolute; pointer-events: none; z-index: 0; color: var(--ice-blue); opacity: .16; }
+.orbit-deco .o-gold { color: var(--saturn-gold); }
+@media (max-width: 767px) { .orbit-deco { opacity: .09; } }
+
+/* Strip status pendaratan: jembatan dari opening ke halaman */
+.touchdown-strip {
+  position: relative; z-index: 10; border-bottom: 1px solid #1E293B;
+  background: linear-gradient(90deg, rgba(201, 166, 107, .07), rgba(143, 175, 199, .03) 40%, transparent 75%);
+}
+.touchdown-strip p {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem;
+  font: 400 .6875rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.touchdown-strip .ok { display: inline-flex; align-items: center; gap: .5rem; color: var(--saturn-gold); }
+.touchdown-strip .ok::before { content: ''; width: 6px; height: 6px; border-radius: 99px; background: var(--saturn-gold); box-shadow: 0 0 10px rgba(201, 166, 107, .7); }
+@media (max-width: 639px) { .touchdown-strip .ts-extra { display: none; } }
+
+/* Kartu dengan glow tipis saat hover (dipakai skill & kontak) */
+.glow-hover { position: relative; }
+.glow-hover::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s ease;
+  background: radial-gradient(60% 80% at 0% 0%, rgba(201, 166, 107, .09), transparent 70%);
+}
+.glow-hover:hover::after { opacity: 1; }
+
+/* ======================================================================
+   ASTRONAUT CREW IDENTIFICATION CARD
+   Konsep visual portfolio — bukan kartu identitas resmi.
+   ====================================================================== */
+.crew-card-wrap { position: relative; width: 21rem; max-width: 100%; padding-top: 5rem; }
+.crew-lanyard { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 8rem; height: 5rem; color: var(--saturn-gold); }
+.crew-card-shadow { position: absolute; top: 7rem; left: 1rem; right: -.75rem; bottom: 1.5rem; border: 1px dashed rgba(143, 175, 199, .22); pointer-events: none; }
+
+/* Bingkai metalik tipis: gradasi perak -> emas di border 1px */
+.crew-card {
+  position: relative; padding: 1px;
+  background: linear-gradient(150deg, rgba(243, 244, 246, .55), rgba(143, 175, 199, .25) 28%, rgba(201, 166, 107, .7) 55%, rgba(143, 175, 199, .2) 80%, rgba(243, 244, 246, .45));
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(3, 6, 11, .6);
+}
+.crew-card__body {
+  position: relative; overflow: hidden; padding: 1.1rem 1.1rem 1rem;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(143, 175, 199, .08), transparent 60%),
+    linear-gradient(180deg, #0D1525, var(--deep-navy) 60%);
+  color: var(--soft-white);
+}
+/* garis-garis teknis halus di latar kartu */
+.crew-card__body::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: repeating-linear-gradient(0deg, rgba(143, 175, 199, .035) 0 1px, transparent 1px 4px);
+}
+.crew-card__body > * { position: relative; }
+.crew-slot { margin: 0 auto .9rem; width: 3.25rem; height: .45rem; border-radius: 99px; border: 1px solid rgba(143, 175, 199, .45); }
+
+.crew-head { display: flex; align-items: center; gap: .7rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
+.crew-insignia { width: 2.6rem; height: 2.6rem; flex: none; color: var(--saturn-gold); }
+.crew-program { font: 500 .6875rem/1.25 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--soft-white); }
+.crew-program small { display: block; margin-top: .2rem; font-size: .5625rem; letter-spacing: .2em; color: var(--ice-blue); }
+
+.crew-photo-row { display: grid; grid-template-columns: 1fr auto; gap: .6rem; margin-top: .9rem; }
+.crew-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid rgba(143, 175, 199, .35); background: var(--midnight); }
+.crew-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.crew-photo .c { position: absolute; z-index: 2; width: 14px; height: 14px; border-color: var(--saturn-gold); border-style: solid; border-width: 0; }
+.crew-photo .c1 { top: 7px; left: 7px; border-top-width: 1px; border-left-width: 1px; }
+.crew-photo .c2 { top: 7px; right: 7px; border-top-width: 1px; border-right-width: 1px; }
+.crew-photo .c3 { bottom: 7px; left: 7px; border-bottom-width: 1px; border-left-width: 1px; }
+.crew-photo .c4 { bottom: 7px; right: 7px; border-bottom-width: 1px; border-right-width: 1px; }
+.crew-photo::after { /* kilau kaca tipis, foto tetap fokus */
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(160deg, rgba(243, 244, 246, .08), transparent 35%), linear-gradient(0deg, rgba(8, 13, 24, .35), transparent 30%);
+}
+.crew-photo .crew-photo-tag {
+  position: absolute; z-index: 2; left: 7px; bottom: 7px; padding: .2rem .4rem; margin-left: 18px;
+  font: 400 .5625rem/1 var(--mono); letter-spacing: .16em; color: var(--soft-white); background: rgba(8, 13, 24, .7);
+}
+.crew-side {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  font: 400 .5625rem/1 var(--mono); letter-spacing: .28em; text-transform: uppercase; color: rgba(143, 175, 199, .7);
+}
+.crew-side b { font-weight: 500; color: var(--saturn-gold); letter-spacing: .22em; }
+
+.crew-name { margin-top: .95rem; font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; color: var(--soft-white); }
+.crew-role { margin-top: .4rem; font: 400 .6875rem/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--saturn-gold); }
+
+.crew-data { margin-top: .9rem; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.crew-data div { padding: .5rem .6rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.crew-data dt { font: 400 .5625rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.crew-data dd { margin-top: .35rem; font: 500 .6875rem/1.25 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft-white); overflow-wrap: anywhere; }
+
+.crew-foot { margin-top: .85rem; display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; }
+.crew-status { display: inline-flex; align-items: center; gap: .45rem; font: 400 .625rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ice-blue); }
+.crew-status .led { position: relative; width: 7px; height: 7px; border-radius: 99px; background: #34D399; box-shadow: 0 0 8px rgba(52, 211, 153, .8); }
+.crew-codes { display: flex; align-items: flex-end; gap: .55rem; }
+.crew-barcode { width: 4.6rem; height: 1.7rem; color: rgba(243, 244, 246, .6); }
+.crew-qr { width: 2.6rem; height: 2.6rem; padding: 3px; background: rgba(243, 244, 246, .9); color: var(--deep-navy); }
+.crew-serial { margin-top: .6rem; display: flex; justify-content: space-between; gap: .5rem; font: 400 .5rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(138, 148, 166, .8); }
+.crew-note { margin-top: 1rem; text-align: center; font: 400 .625rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(138, 148, 166, .75); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .crew-status .led::after { content: ''; position: absolute; inset: -3px; border-radius: inherit; border: 1px solid rgba(52, 211, 153, .6); animation: crew-ping 2.4s ease-out infinite; }
+  @keyframes crew-ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+}
+@media (max-width: 380px) { .crew-name { font-size: 1.35rem; } .crew-data dd { font-size: .625rem; } }
+
+/* Konten section selalu di atas dekorasi orbit */
+#home > section:not(#hero) > .mx-auto { position: relative; z-index: 1; }

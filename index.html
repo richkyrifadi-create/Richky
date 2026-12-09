@@ -2,33 +2,77 @@
 <html lang="id" class="scroll-smooth">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Richky Rifadi — Portfolio</title>
-<meta name="description" content="Portfolio Richky Rifadi, mahasiswa IT di Pradita University yang sedang belajar cybersecurity.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Richky Rifadi — Crew Portfolio · Mahasiswa Teknologi Informasi</title>
+<meta name="description" content="Portfolio Richky Rifadi, mahasiswa Teknologi Informasi di Pradita University yang senang mengeksplorasi teknologi dan terus belajar. Berisi profil, keahlian, tugas kuliah, pengalaman, dan kontak.">
+<meta name="author" content="Richky Rifadi">
+<meta name="theme-color" content="#03060B">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://richkyrifadi-create.github.io/Richky/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Open Graph / kartu preview saat link dibagikan -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Richky Rifadi">
+<meta property="og:title" content="Richky Rifadi — Portfolio">
+<meta property="og:description" content="Mahasiswa Teknologi Informasi di Pradita University · Technology Explorer · Continuous Learner.">
+<meta property="og:url" content="https://richkyrifadi-create.github.io/Richky/">
+<meta property="og:image" content="https://richkyrifadi-create.github.io/Richky/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pesawat TES-01 mendarat di Titan dengan Saturnus di langit, bertuliskan Richky Rifadi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Richky Rifadi",
+  "url": "https://richkyrifadi-create.github.io/Richky/",
+  "image": "https://richkyrifadi-create.github.io/Richky/foto.jpg",
+  "jobTitle": "Mahasiswa Teknologi Informasi",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Pradita University" },
+  "sameAs": ["https://github.com/richkyrifadi-create", "https://www.instagram.com/rchk_y", "https://www.tiktok.com/@rchk_y"]
+}
+</script>
+
+<!-- Tentukan mode pembuka SEBELUM halaman dirender (tanpa kedip) -->
+<script>
+  (function () {
+    var d = document.documentElement, gl = false;
+    d.classList.add('js');
+    try {
+      var c = document.createElement('canvas'), ctx = c.getContext('webgl2') || c.getContext('webgl');
+      gl = !!ctx;
+      var lose = ctx && ctx.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    } catch (e) {}
+    var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var deepLink = location.hash && location.hash !== '#home' && location.hash !== '#hero';
+    if (!gl) d.classList.add('no-webgl');
+    else if (!reduced && !deepLink) d.classList.add('intro', 'intro-lock');
+    // Pengaman terakhir: kalau js/main.js sama sekali tidak jalan (mis. browser
+    // terlalu lama / file gagal dimuat), jangan biarkan portfolio tertutup.
+    setTimeout(function () {
+      if (!window.__portfolioBoot && d.classList.contains('intro')) {
+        d.classList.remove('intro', 'intro-lock'); d.classList.add('cine-failed');
+      }
+    }, 8000);
+  })();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: { brand: { dark: '#0B0D11', accent: '#7DD3FC' } },
-        fontFamily: {
-          sans: ['Inter', 'system-ui', 'sans-serif'],
-          mono: ['"Geist Mono"', 'ui-monospace', 'monospace']
-        }
-      }
-    }
-  }
-</script>
-<style>
-  .text-stroke { -webkit-text-stroke: 1px rgba(255,255,255,0.25); color: transparent; }
-  .icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
-</style>
+<!-- Tailwind hasil build (tools/build-css.sh), bukan CDN -->
+<link rel="stylesheet" href="css/tailwind.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/mission.css">
+<link rel="modulepreload" href="js/main.js">
 </head>
 <body class="bg-brand-dark text-slate-400 font-sans antialiased selection:bg-brand-accent selection:text-brand-dark">
+<a href="#tentang" class="skip-link">Lewati ke konten utama</a>
 
 <!-- Lucide icons (inline, tanpa request tambahan) -->
 <svg width="0" height="0" class="absolute" aria-hidden="true">
@@ -42,6 +86,9 @@
   <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></symbol>
   <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4zM19 5v14"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
@@ -49,8 +96,9 @@
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
 </svg>
 
-<!-- Grid overlay global -->
+<!-- Grid overlay global + starfield halus (melanjutkan langit opening) -->
 <div class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+  <div class="starfield absolute inset-0"></div>
   <div class="mx-auto h-full max-w-[1600px] grid grid-cols-4 lg:grid-cols-12 px-4 sm:px-8">
     <div class="border-r border-l border-slate-400/10"></div><div class="border-r border-slate-400/10"></div><div class="border-r border-slate-400/10"></div><div class="border-r border-slate-400/10"></div>
     <div class="hidden lg:block border-r border-slate-400/10"></div><div class="hidden lg:block border-r border-slate-400/10"></div><div class="hidden lg:block border-r border-slate-400/10"></div><div class="hidden lg:block border-r border-slate-400/10"></div>
@@ -59,15 +107,15 @@
 </div>
 
 <!-- Header -->
-<header class="fixed top-0 inset-x-0 z-50 h-20 backdrop-blur-md bg-brand-dark/90 border-b border-slate-800">
+<header id="siteHeader" class="fixed top-0 inset-x-0 z-50 h-20 backdrop-blur-md bg-brand-dark/90 border-b border-slate-800">
   <div class="mx-auto max-w-[1600px] h-full px-4 sm:px-8 flex items-center justify-between gap-6">
     <div class="flex items-center gap-4">
-      <button id="menuToggle" type="button" aria-label="Buka menu" class="w-10 h-10 grid place-items-center border border-slate-800 hover:border-brand-accent hover:text-brand-accent transition-colors">
+      <button id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menuPanel" data-reveal="nav" class="w-10 h-10 grid place-items-center border border-slate-800 hover:border-brand-accent hover:text-brand-accent transition-colors">
         <svg class="icon"><use href="#i-menu"/></svg>
       </button>
-      <a href="#home" class="font-mono text-sm tracking-widest text-white uppercase">Richky<span class="text-brand-accent">®</span></a>
+      <a href="#home" data-reveal="brand" class="font-mono text-sm tracking-widest text-white uppercase">Richky<span class="text-brand-accent">®</span></a>
     </div>
-    <nav class="hidden md:flex items-center gap-6 lg:gap-10 font-mono text-xs uppercase tracking-widest">
+    <nav aria-label="Navigasi utama" data-reveal="nav" class="hidden lg:flex items-center gap-6 xl:gap-10 font-mono text-xs uppercase tracking-widest">
       <a href="#tentang" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">01</span> Tentang</a>
       <a href="#keahlian" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">02</span> Keahlian</a>
       <a href="#proyek" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">03</span> Proyek</a>
@@ -75,7 +123,7 @@
       <a href="#pengalaman" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">05</span> Pengalaman</a>
       <a href="#kontak" class="hover:text-brand-accent transition-colors"><span class="text-slate-600">06</span> Kontak</a>
     </nav>
-    <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brand-dark bg-brand-accent px-4 py-2.5 hover:bg-white transition-colors">
+    <a href="#kontak" data-reveal="nav" class="hidden sm:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brand-dark bg-brand-accent px-4 py-2.5 hover:bg-white transition-colors">
       Hubungi <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg>
     </a>
   </div>
@@ -84,7 +132,7 @@
 <!-- Sidebar menu -->
 <div id="menuContainer" class="fixed inset-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300">
   <div id="menuOverlay" class="absolute inset-0 bg-black/60"></div>
-  <aside id="menuPanel" class="absolute left-0 top-0 h-full w-80 max-w-[85vw] bg-brand-dark border-r border-slate-800 -translate-x-full transition-transform duration-500 flex flex-col">
+  <aside id="menuPanel" aria-label="Menu" class="absolute left-0 top-0 h-full w-80 max-w-[85vw] bg-brand-dark border-r border-slate-800 -translate-x-full transition-transform duration-500 flex flex-col">
     <div class="h-20 px-6 flex items-center justify-between border-b border-slate-800">
       <span class="font-mono text-xs uppercase tracking-widest">Menu</span>
       <button id="closeMenu" type="button" aria-label="Tutup menu" class="w-10 h-10 grid place-items-center border border-slate-800 hover:border-brand-accent hover:text-brand-accent transition-colors">
@@ -110,64 +158,139 @@
 
 <main id="home">
 
-  <!-- 1. Hero -->
-  <section class="relative z-10 min-h-screen pt-20 overflow-hidden border-b border-slate-800">
-    <div data-us-project="bKN5upvoulAmWvInmHza" class="absolute inset-0 -z-10 opacity-60 pointer-events-none" aria-hidden="true"></div>
-    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_35%,rgba(125,211,252,0.12),transparent_60%)]" aria-hidden="true"></div>
-    <div class="mx-auto max-w-[1600px] px-4 sm:px-8 min-h-[calc(100vh-5rem)] flex flex-col justify-center gap-12 py-12 lg:py-16">
-      <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">[ Portfolio — 2026 ]</p>
+  <!-- 1. Hero — panggung 3D (opening sinematik Phase 1–3 berakhir di sini) -->
+  <section id="hero" class="hero" aria-labelledby="heroTitle" aria-busy="true" tabindex="-1">
+    <div class="hero-boot" aria-hidden="true"></div>
+    <div id="cosmos" class="hero-stage" aria-hidden="true"></div>
+    <div class="hero-fallback" aria-hidden="true"><img src="assets/hero-fallback.jpg" alt="" width="1584" height="1000" loading="lazy" decoding="async"></div>
+    <div id="haze" class="cine-haze" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="intro-chrome" aria-hidden="true">
+      <p class="intro-caption"><span>Titan Mission</span><b id="introNum">01</b><span>/ 07 ·</span><span id="introName">Mission Departure</span></p>
+    </div>
+    <div class="skip-veil" aria-hidden="true"></div>
 
-      <!-- Nama + kartu ID lineart ala kantor -->
-      <div class="grid sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-12 sm:gap-8 lg:gap-12">
-        <h1 class="font-extrabold uppercase leading-[0.85] tracking-tighter text-white text-[3.4rem] sm:text-5xl md:text-7xl lg:text-8xl xl:text-[9rem]">
-          Richky<br><span class="text-stroke">Rifadi</span>
-        </h1>
-        <div class="relative w-64 md:w-64 lg:w-72 xl:w-80 pt-20 justify-self-center sm:justify-self-end">
-          <svg class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-20 text-brand-accent" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+    <!-- Kontrol opening -->
+    <button id="skipIntro" type="button" class="intro-btn skip-btn" aria-label="Lewati intro dan langsung ke portfolio">
+      <span>Skip Intro</span><svg class="icon w-4 h-4" aria-hidden="true"><use href="#i-skip"/></svg>
+    </button>
+    <button id="soundToggle" type="button" class="intro-btn sound-btn" aria-pressed="false" aria-label="Nyalakan suara" hidden>
+      <svg class="icon w-4 h-4 sound-off" aria-hidden="true"><use href="#i-volume-off"/></svg>
+      <svg class="icon w-4 h-4 sound-on" aria-hidden="true"><use href="#i-volume"/></svg>
+      <span class="sound-label">Suara</span>
+    </button>
+
+    <div class="hero-content mx-auto w-full max-w-[1600px] px-4 sm:px-8">
+      <div class="hero-copy">
+        <p class="hero-kicker" data-reveal="title">[ Titan Exploration Program · Crew Portfolio ]</p>
+        <h1 id="heroTitle" class="hero-title" data-reveal="title">Richky<br><span>Rifadi</span></h1>
+        <p class="hero-tagline" data-reveal="intro">Exploring Technology. Building the Future.</p>
+        <p class="hero-intro" data-reveal="intro">
+          Mahasiswa Teknologi Informasi di Pradita University. Technology explorer dan continuous learner yang senang memahami cara teknologi bekerja dan membangun pengalaman digital.
+        </p>
+        <div class="hero-cta" data-reveal="cta">
+          <a href="#tugas" class="btn btn-primary">Lihat Karya Saya <svg class="icon w-4 h-4" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          <a href="#tentang" class="btn btn-ghost">Tentang Saya</a>
+        </div>
+        <p class="hero-status" data-reveal="decor"><span class="dot" aria-hidden="true"></span>Terbuka untuk magang &amp; kolaborasi</p>
+      </div>
+    </div>
+    <a href="#tentang" class="hero-scroll" data-reveal="decor"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- 2. Tentang -->
+  <!-- Jembatan dari opening: status pendaratan (dekoratif, konsep visual) -->
+  <div class="touchdown-strip" aria-hidden="true">
+    <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-3">
+      <p><span class="ok">Touchdown confirmed</span><span>Titan · Saturn VI</span><span class="ts-extra">Crew RR-2026</span><span class="ts-extra">Mission log 2026</span></p>
+    </div>
+  </div>
+
+  <section id="tentang" class="relative z-10 border-b border-slate-800 scroll-mt-20 overflow-hidden">
+    <svg class="orbit-deco hidden md:block -right-40 top-10 w-[46rem] h-[46rem]" viewBox="0 0 600 600" fill="none" stroke="currentColor" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="290" ry="120" transform="rotate(-18 300 300)" stroke-width="1"/>
+      <ellipse cx="300" cy="300" rx="220" ry="86" transform="rotate(-18 300 300)" stroke-width="1" stroke-dasharray="2 7"/>
+      <circle class="o-gold" cx="555" cy="215" r="4" fill="currentColor" stroke="none"/>
+    </svg>
+    <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-24 lg:py-32 flex flex-col gap-12">
+      <div>
+        <h2 class="mission-kicker mission-head"><b>01</b><span>/ Tentang</span><span class="mk-rule"></span><i>Crew Profile</i></h2>
+      </div>
+      <div class="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-16 lg:gap-12 items-start">
+      <div>
+        <p class="text-2xl sm:text-4xl lg:text-5xl font-medium leading-tight tracking-tight text-white max-w-4xl">
+          Saya Richky Rifadi, mahasiswa Teknologi Informasi yang senang <span class="text-brand-accent">mengeksplorasi teknologi</span> dan terus belajar.
+        </p>
+        <p class="mt-8 text-lg text-slate-400 max-w-2xl leading-relaxed">
+          Saya tertarik memahami cara sebuah sistem bekerja, mulai dari pengembangan web sampai jaringan komputer dan keamanannya. Saat ini saya memperdalam pengembangan web sebagai fondasi, sambil terus mencoba hal baru di dunia teknologi.
+        </p>
+        <dl class="mt-14 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-px bg-slate-800 border border-slate-800">
+          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Pendidikan</dt><dd class="text-white">Teknologi Informasi, Pradita University</dd></div>
+          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Identitas</dt><dd class="text-white">Technology Explorer &amp; Continuous Learner</dd></div>
+          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Cara kerja</dt><dd class="text-white">Teliti, fokus, dan senang memecahkan masalah</dd></div>
+          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Di luar kuliah</dt><dd class="text-white">Game, musik, dan FC Barcelona</dd></div>
+        </dl>
+      </div>
+
+      <!-- Astronaut Crew ID card — konsep visual portfolio, BUKAN kartu identitas resmi -->
+      <div class="flex flex-col gap-10 w-full sm:w-auto items-center lg:items-end">
+        <figure class="crew-card-wrap" aria-labelledby="crewName">
+          <svg class="crew-lanyard" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
             <path d="M24 0 70 80M38 0 76 74M136 0 90 80M122 0 84 74"/>
             <rect x="66" y="76" width="28" height="14" rx="3"/>
             <path d="M80 90v10"/>
           </svg>
-          <div class="absolute top-28 left-4 -right-3 -bottom-3 border border-dashed border-slate-700" aria-hidden="true"></div>
-          <div class="relative border border-slate-700 bg-brand-dark/80 backdrop-blur-sm p-5">
-            <div class="mx-auto mb-5 h-2 w-14 rounded-full border border-slate-600"></div>
-            <div class="flex justify-between font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-4">
-              <span>ID · RR-2026</span><span>Pradita University</span>
-            </div>
-            <div class="group relative aspect-[4/5] border border-slate-700 overflow-hidden bg-brand-dark">
-              <span class="absolute z-10 top-2 left-2 w-4 h-4 border-t border-l border-brand-accent"></span>
-              <span class="absolute z-10 top-2 right-2 w-4 h-4 border-t border-r border-brand-accent"></span>
-              <span class="absolute z-10 bottom-2 left-2 w-4 h-4 border-b border-l border-brand-accent"></span>
-              <span class="absolute z-10 bottom-2 right-2 w-4 h-4 border-b border-r border-brand-accent"></span>
-              <img src="foto.jpg?v=3" alt="Foto Richky Rifadi" width="800" height="1000" class="w-full h-full object-cover">
-            </div>
-            <div class="mt-5 flex items-end justify-between gap-4">
-              <div class="min-w-0">
-                <p class="text-2xl font-semibold text-white leading-tight">Richky Rifadi</p>
-                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent mt-1">Mahasiswa IT · Belajar Cybersecurity</p>
+          <div class="crew-card-shadow" aria-hidden="true"></div>
+          <div class="crew-card">
+            <div class="crew-card__body">
+              <div class="crew-slot" aria-hidden="true"></div>
+              <div class="crew-head">
+                <!-- Insignia misi: desain sendiri (planet bercincin + orbit + bintang) -->
+                <svg class="crew-insignia" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                  <circle cx="24" cy="24" r="22.5"/>
+                  <circle cx="24" cy="24" r="19" stroke-dasharray="1.5 2.5" opacity=".6"/>
+                  <circle cx="24" cy="25" r="7.5"/>
+                  <ellipse cx="24" cy="25" rx="15" ry="4.2" transform="rotate(-16 24 25)"/>
+                  <path d="M33.5 11.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="currentColor" stroke="none"/>
+                  <circle cx="13" cy="35" r="1.4" fill="currentColor" stroke="none"/>
+                </svg>
+                <p class="crew-program">Titan Exploration Program<small>Crew Identification</small></p>
               </div>
-              <svg class="w-20 h-8 text-slate-500 flex-none" viewBox="0 0 80 32" fill="currentColor" aria-hidden="true">
-                <rect x="0" width="2" height="32"/><rect x="4" width="1" height="32"/><rect x="8" width="3" height="32"/><rect x="13" width="1" height="32"/><rect x="16" width="2" height="32"/><rect x="21" width="1" height="32"/><rect x="24" width="3" height="32"/><rect x="29" width="1" height="32"/><rect x="32" width="2" height="32"/><rect x="36" width="1" height="32"/><rect x="40" width="3" height="32"/><rect x="45" width="1" height="32"/><rect x="48" width="2" height="32"/><rect x="53" width="3" height="32"/><rect x="58" width="1" height="32"/><rect x="61" width="2" height="32"/><rect x="66" width="1" height="32"/><rect x="69" width="3" height="32"/><rect x="74" width="1" height="32"/><rect x="77" width="3" height="32"/>
-              </svg>
+              <div class="crew-photo-row">
+                <div class="crew-photo">
+                  <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
+                  <img src="foto.jpg?v=3" alt="Foto Richky Rifadi" width="800" height="1000" loading="lazy" decoding="async">
+                  <span class="crew-photo-tag" aria-hidden="true">RR-2026</span>
+                </div>
+                <p class="crew-side" aria-hidden="true"><b>RR-2026</b><span>TEP · SAT-VI</span></p>
+              </div>
+              <p id="crewName" class="crew-name">Richky Rifadi</p>
+              <p class="crew-role">Information Technology Student</p>
+              <dl class="crew-data">
+                <div><dt>Crew ID</dt><dd>RR-2026</dd></div>
+                <div><dt>Designation</dt><dd>Crew Member</dd></div>
+                <div><dt>Affiliation</dt><dd>Pradita University</dd></div>
+                <div><dt>Division</dt><dd>Exploration</dd></div>
+              </dl>
+              <div class="crew-foot">
+                <p class="crew-status"><span class="led" aria-hidden="true"></span>Status · Active</p>
+                <div class="crew-codes" aria-hidden="true">
+                  <svg class="crew-barcode" viewBox="0 0 80 32" fill="currentColor">
+                    <rect x="0" width="2" height="32"/><rect x="4" width="1" height="32"/><rect x="8" width="3" height="32"/><rect x="13" width="1" height="32"/><rect x="16" width="2" height="32"/><rect x="21" width="1" height="32"/><rect x="24" width="3" height="32"/><rect x="29" width="1" height="32"/><rect x="32" width="2" height="32"/><rect x="36" width="1" height="32"/><rect x="40" width="3" height="32"/><rect x="45" width="1" height="32"/><rect x="48" width="2" height="32"/><rect x="53" width="3" height="32"/><rect x="58" width="1" height="32"/><rect x="61" width="2" height="32"/><rect x="66" width="1" height="32"/><rect x="69" width="3" height="32"/><rect x="74" width="1" height="32"/><rect x="77" width="3" height="32"/>
+                  </svg>
+                  <!-- elemen bergaya QR, dekoratif saja (tidak bisa dipindai) -->
+                  <svg class="crew-qr" viewBox="0 0 21 21" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 8h1v1h-1zM0 14h1v1h-1zM0 15h1v1h-1zM0 16h1v1h-1zM0 17h1v1h-1zM0 18h1v1h-1zM0 19h1v1h-1zM0 20h1v1h-1zM1 0h1v1h-1zM1 6h1v1h-1zM1 9h1v1h-1zM1 14h1v1h-1zM1 20h1v1h-1zM2 0h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 14h1v1h-1zM2 16h1v1h-1zM2 17h1v1h-1zM2 18h1v1h-1zM2 20h1v1h-1zM3 0h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 6h1v1h-1zM3 8h1v1h-1zM3 14h1v1h-1zM3 16h1v1h-1zM3 17h1v1h-1zM3 18h1v1h-1zM3 20h1v1h-1zM4 0h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 6h1v1h-1zM4 8h1v1h-1zM4 9h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM4 14h1v1h-1zM4 16h1v1h-1zM4 17h1v1h-1zM4 18h1v1h-1zM4 20h1v1h-1zM5 0h1v1h-1zM5 6h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 11h1v1h-1zM5 14h1v1h-1zM5 20h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM6 12h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM6 16h1v1h-1zM6 17h1v1h-1zM6 18h1v1h-1zM6 19h1v1h-1zM6 20h1v1h-1zM7 8h1v1h-1zM8 0h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM8 3h1v1h-1zM8 5h1v1h-1zM8 7h1v1h-1zM8 10h1v1h-1zM8 11h1v1h-1zM8 15h1v1h-1zM8 16h1v1h-1zM8 19h1v1h-1zM8 20h1v1h-1zM9 0h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM9 8h1v1h-1zM9 10h1v1h-1zM9 11h1v1h-1zM9 13h1v1h-1zM9 15h1v1h-1zM9 16h1v1h-1zM9 17h1v1h-1zM9 18h1v1h-1zM10 0h1v1h-1zM10 2h1v1h-1zM10 3h1v1h-1zM10 6h1v1h-1zM10 8h1v1h-1zM10 9h1v1h-1zM10 11h1v1h-1zM10 12h1v1h-1zM10 13h1v1h-1zM10 14h1v1h-1zM10 16h1v1h-1zM10 18h1v1h-1zM10 19h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM11 7h1v1h-1zM11 8h1v1h-1zM11 11h1v1h-1zM11 15h1v1h-1zM11 16h1v1h-1zM11 17h1v1h-1zM11 19h1v1h-1zM12 0h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 6h1v1h-1zM12 7h1v1h-1zM12 11h1v1h-1zM12 13h1v1h-1zM12 14h1v1h-1zM12 15h1v1h-1zM12 16h1v1h-1zM12 17h1v1h-1zM12 18h1v1h-1zM12 19h1v1h-1zM13 8h1v1h-1zM13 9h1v1h-1zM13 15h1v1h-1zM13 16h1v1h-1zM13 17h1v1h-1zM14 0h1v1h-1zM14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 8h1v1h-1zM14 12h1v1h-1zM14 14h1v1h-1zM15 0h1v1h-1zM15 6h1v1h-1zM15 9h1v1h-1zM15 13h1v1h-1zM15 18h1v1h-1zM16 0h1v1h-1zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 6h1v1h-1zM16 8h1v1h-1zM16 13h1v1h-1zM16 16h1v1h-1zM16 18h1v1h-1zM16 20h1v1h-1zM17 0h1v1h-1zM17 2h1v1h-1zM17 3h1v1h-1zM17 4h1v1h-1zM17 6h1v1h-1zM17 10h1v1h-1zM17 15h1v1h-1zM17 16h1v1h-1zM17 17h1v1h-1zM17 19h1v1h-1zM17 20h1v1h-1zM18 0h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM18 4h1v1h-1zM18 6h1v1h-1zM18 10h1v1h-1zM18 12h1v1h-1zM18 14h1v1h-1zM18 15h1v1h-1zM18 19h1v1h-1zM19 0h1v1h-1zM19 6h1v1h-1zM19 8h1v1h-1zM19 9h1v1h-1zM19 15h1v1h-1zM19 16h1v1h-1zM19 17h1v1h-1zM19 18h1v1h-1zM19 19h1v1h-1zM19 20h1v1h-1zM20 0h1v1h-1zM20 1h1v1h-1zM20 2h1v1h-1zM20 3h1v1h-1zM20 4h1v1h-1zM20 5h1v1h-1zM20 6h1v1h-1zM20 10h1v1h-1zM20 13h1v1h-1zM20 14h1v1h-1zM20 15h1v1h-1zM20 17h1v1h-1zM20 20h1v1h-1z"/></svg>
+                </div>
+              </div>
+              <p class="crew-serial" aria-hidden="true"><span>TEP-RR-2026-01</span><span>Iss. 2026</span><span>Sector Titan</span></p>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-8 items-end">
-        <div class="lg:col-span-6 flex flex-col gap-8">
-          <p class="text-lg sm:text-xl text-slate-300 max-w-xl leading-relaxed">
-            Mahasiswa IT di <span class="text-white">Pradita University</span> yang sedang mengasah keahlian untuk menjadi <span class="text-brand-accent">Cybersecurity Engineer</span>.
-          </p>
-          <a href="#tentang" class="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-white group w-fit">
-          <span class="w-10 h-10 grid place-items-center border border-slate-700 group-hover:border-brand-accent group-hover:text-brand-accent transition-colors"><svg class="icon w-4 h-4"><use href="#i-arrow-down"/></svg></span>
-          Scroll ke bawah
-        </a>
-        </div>
-        <div class="lg:col-span-5 lg:col-start-8">
+          <figcaption class="crew-note">Kartu kru fiktif · konsep visual portfolio</figcaption>
+        </figure>
+        <div class="w-full sm:w-96">
           <div class="bg-white/5 backdrop-blur-sm border border-slate-800 p-6">
           <div class="flex items-center justify-between mb-5">
-            <span class="font-mono text-xs uppercase tracking-widest text-white">Status Saat Ini</span>
+            <span class="font-mono text-xs uppercase tracking-widest text-white">Crew Status</span>
             <span class="relative flex h-2.5 w-2.5">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
@@ -176,33 +299,11 @@
           <dl class="grid gap-3 text-sm">
             <div class="flex justify-between gap-4 border-b border-slate-800 pb-3"><dt class="font-mono text-xs uppercase tracking-wider text-slate-500">Status</dt><dd class="text-white text-right">Terbuka untuk magang &amp; kolaborasi</dd></div>
             <div class="flex justify-between gap-4 border-b border-slate-800 pb-3"><dt class="font-mono text-xs uppercase tracking-wider text-slate-500">Kampus</dt><dd class="text-white text-right">Pradita University</dd></div>
-            <div class="flex justify-between gap-4"><dt class="font-mono text-xs uppercase tracking-wider text-slate-500">Fokus belajar</dt><dd class="text-white text-right">Cybersecurity</dd></div>
+            <div class="flex justify-between gap-4"><dt class="font-mono text-xs uppercase tracking-wider text-slate-500">Fokus belajar</dt><dd class="text-white text-right">Pengembangan web</dd></div>
           </dl>
         </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 2. Tentang -->
-  <section id="tentang" class="relative z-10 border-b border-slate-800 scroll-mt-20">
-    <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-24 lg:py-32 flex flex-col gap-12">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-widest"><span class="text-brand-accent">01</span> / Tentang</p>
-      </div>
-      <div>
-        <p class="text-2xl sm:text-4xl lg:text-5xl font-medium leading-tight tracking-tight text-white max-w-4xl">
-          Saya Richky Rifadi, mahasiswa Teknologi Informasi yang sedang membangun karier di bidang <span class="text-brand-accent">keamanan siber</span>.
-        </p>
-        <p class="mt-8 text-lg text-slate-400 max-w-2xl leading-relaxed">
-          Saya tertarik memahami cara sebuah sistem bekerja, bagaimana sistem itu bisa diserang, dan cara melindunginya. Saat ini saya memperdalam pengembangan web sebagai fondasi untuk menjadi Cybersecurity Engineer yang paham sisi pembuat sekaligus sisi penyerang.
-        </p>
-        <dl class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-800 border border-slate-800">
-          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Pendidikan</dt><dd class="text-white">Teknologi Informasi, Pradita University</dd></div>
-          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Target karier</dt><dd class="text-white">Cybersecurity Engineer</dd></div>
-          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Cara kerja</dt><dd class="text-white">Teliti, fokus, dan senang memecahkan masalah</dd></div>
-          <div class="bg-brand-dark p-6"><dt class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Di luar kuliah</dt><dd class="text-white">Game, musik, dan FC Barcelona</dd></div>
-        </dl>
       </div>
     </div>
   </section>
@@ -212,49 +313,52 @@
     <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-24 lg:py-32">
       <div class="flex flex-wrap items-end justify-between gap-6 mb-12">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest mb-4"><span class="text-brand-accent">02</span> / Keahlian</p>
-          <h2 class="text-4xl sm:text-6xl font-bold uppercase tracking-tighter text-white">Pengembangan</h2>
+          <p class="mission-kicker mission-head mb-4"><b>02</b><span>/ Keahlian</span></p>
+          <h2 class="text-4xl sm:text-6xl font-bold uppercase tracking-tighter text-white">Technical <span class="text-stroke">Capabilities</span></h2>
         </div>
-        <p class="max-w-sm text-sm">Tools yang saya gunakan untuk membangun dan mempelajari web.</p>
+        <div class="max-w-sm">
+          <p class="mission-coord" aria-hidden="true">SEC-02 · 07.2°S 158.4°E</p>
+          <p class="text-sm">Pengembangan web: tools yang saya gunakan untuk membangun dan mempelajari web.</p>
+        </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-800 border border-slate-800">
-        <div class="group bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
-          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-code"/></svg><span class="font-mono text-xs text-slate-600">/01</span></div>
+        <div class="group glow-hover bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
+          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-code"/></svg><span class="font-mono text-xs text-slate-600">CAP-01</span></div>
           <div>
             <h3 class="text-2xl font-semibold text-white">HTML &amp; CSS</h3>
             <p class="mt-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span>Level · Beginner</p>
           </div>
         </div>
-        <div class="group bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
-          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-braces"/></svg><span class="font-mono text-xs text-slate-600">/02</span></div>
+        <div class="group glow-hover bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
+          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-braces"/></svg><span class="font-mono text-xs text-slate-600">CAP-02</span></div>
           <div>
             <h3 class="text-2xl font-semibold text-white">JavaScript</h3>
             <p class="mt-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span>Level · Beginner</p>
           </div>
         </div>
-        <div class="group bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
-          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-atom"/></svg><span class="font-mono text-xs text-slate-600">/03</span></div>
+        <div class="group glow-hover bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
+          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-atom"/></svg><span class="font-mono text-xs text-slate-600">CAP-03</span></div>
           <div>
             <h3 class="text-2xl font-semibold text-white">React</h3>
             <p class="mt-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span>Level · Beginner</p>
           </div>
         </div>
-        <div class="group bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
-          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-layout"/></svg><span class="font-mono text-xs text-slate-600">/04</span></div>
+        <div class="group glow-hover bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
+          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-layout"/></svg><span class="font-mono text-xs text-slate-600">CAP-04</span></div>
           <div>
             <h3 class="text-2xl font-semibold text-white">WordPress</h3>
             <p class="mt-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span>Level · Beginner</p>
           </div>
         </div>
-        <div class="group bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
-          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-terminal"/></svg><span class="font-mono text-xs text-slate-600">/05</span></div>
+        <div class="group glow-hover bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
+          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-terminal"/></svg><span class="font-mono text-xs text-slate-600">CAP-05</span></div>
           <div>
             <h3 class="text-2xl font-semibold text-white">Python</h3>
             <p class="mt-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span>Level · Beginner</p>
           </div>
         </div>
-        <div class="group bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
-          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-coffee"/></svg><span class="font-mono text-xs text-slate-600">/06</span></div>
+        <div class="group glow-hover bg-brand-dark p-8 flex flex-col gap-16 hover:bg-white/[0.03] transition-colors">
+          <div class="flex justify-between items-start"><svg class="icon w-7 h-7 text-brand-accent"><use href="#i-coffee"/></svg><span class="font-mono text-xs text-slate-600">CAP-06</span></div>
           <div>
             <h3 class="text-2xl font-semibold text-white">Java</h3>
             <p class="mt-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span>Level · Beginner</p>
@@ -269,32 +373,38 @@
     <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-24 lg:py-32">
       <div class="flex flex-wrap items-end justify-between gap-6 mb-12">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest mb-4"><span class="text-brand-accent">03</span> / Proyek</p>
-          <h2 class="text-4xl sm:text-6xl font-bold uppercase tracking-tighter text-white">Karya <span class="text-stroke">Saya</span></h2>
+          <p class="mission-kicker mission-head mb-4"><b>03</b><span>/ Proyek</span></p>
+          <h2 class="text-4xl sm:text-6xl font-bold uppercase tracking-tighter text-white">Mission <span class="text-stroke">Archives</span></h2>
         </div>
-        <p class="max-w-sm text-sm">Proyek pribadi yang saya bangun secara mandiri.</p>
+        <div class="max-w-sm">
+          <p class="mission-coord" aria-hidden="true">SEC-03 · 07.4°S 158.9°E</p>
+          <p class="text-sm">Proyek pribadi yang saya bangun secara mandiri.</p>
+        </div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-800 border border-slate-800">
         <!-- Karya mandiri. Untuk menambah proyek, ganti salah satu slot "Segera hadir" dengan blok <article>. -->
         <div class="group min-h-[22rem] p-8 flex flex-col justify-between overflow-hidden">
-          <span class="font-mono text-xs text-slate-600">/01</span>
+          <span class="font-mono text-xs text-slate-600">ARC-01</span>
           <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
             <svg class="icon w-8 h-8 text-slate-700 group-hover:text-brand-accent transition-colors mb-6"><use href="#i-plus"/></svg>
             <p class="font-mono text-xs uppercase tracking-widest text-slate-500">Segera hadir</p>
+            <p class="mt-2 font-mono text-[11px] uppercase tracking-widest text-slate-600">Menunggu peluncuran</p>
           </div>
         </div>
         <div class="group min-h-[22rem] p-8 flex flex-col justify-between overflow-hidden">
-          <span class="font-mono text-xs text-slate-600">/02</span>
+          <span class="font-mono text-xs text-slate-600">ARC-02</span>
           <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
             <svg class="icon w-8 h-8 text-slate-700 group-hover:text-brand-accent transition-colors mb-6"><use href="#i-plus"/></svg>
             <p class="font-mono text-xs uppercase tracking-widest text-slate-500">Segera hadir</p>
+            <p class="mt-2 font-mono text-[11px] uppercase tracking-widest text-slate-600">Menunggu peluncuran</p>
           </div>
         </div>
         <div class="group min-h-[22rem] p-8 flex flex-col justify-between overflow-hidden">
-          <span class="font-mono text-xs text-slate-600">/03</span>
+          <span class="font-mono text-xs text-slate-600">ARC-03</span>
           <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
             <svg class="icon w-8 h-8 text-slate-700 group-hover:text-brand-accent transition-colors mb-6"><use href="#i-plus"/></svg>
             <p class="font-mono text-xs uppercase tracking-widest text-slate-500">Segera hadir</p>
+            <p class="mt-2 font-mono text-[11px] uppercase tracking-widest text-slate-600">Menunggu peluncuran</p>
           </div>
         </div>
       </div>
@@ -306,10 +416,13 @@
     <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-24 lg:py-32 flex flex-col gap-12">
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest mb-4"><span class="text-brand-accent">04</span> / Tugas Kuliah</p>
-          <h2 class="text-4xl sm:text-6xl font-bold uppercase tracking-tighter text-white">Tugas <span class="text-stroke">Kuliah</span></h2>
+          <p class="mission-kicker mission-head mb-4"><b>04</b><span>/ Tugas Kuliah</span></p>
+          <h2 class="text-4xl sm:text-6xl font-bold uppercase tracking-tighter text-white">Research <span class="text-stroke">Logs</span></h2>
         </div>
-        <p class="max-w-sm text-sm">Hasil tugas kuliah saya di Pradita University.</p>
+        <div class="max-w-sm">
+          <p class="mission-coord" aria-hidden="true">SEC-04 · 07.6°S 159.3°E</p>
+          <p class="text-sm">Hasil tugas kuliah saya di Pradita University.</p>
+        </div>
       </div>
       <!-- Tugas dikelompokkan per project. Klik project untuk membuka semua tugasnya. Untuk menambah tugas: copy satu blok <a> di dalam project. -->
       <div class="flex flex-col gap-6">
@@ -490,10 +603,13 @@
     <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-24 lg:py-32 flex flex-col gap-12">
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest mb-4"><span class="text-brand-accent">05</span> / Pengalaman</p>
-          <h2 class="text-4xl sm:text-6xl font-bold uppercase tracking-tighter text-white">Pengalaman <span class="text-stroke">Kerja</span></h2>
+          <p class="mission-kicker mission-head mb-4"><b>05</b><span>/ Pengalaman</span></p>
+          <h2 class="text-4xl sm:text-6xl font-bold uppercase tracking-tighter text-white">Mission <span class="text-stroke">Timeline</span></h2>
         </div>
-        <p class="max-w-sm text-sm">Pengalaman kerja saya di luar kampus, sebagai crew di berbagai acara.</p>
+        <div class="max-w-sm">
+          <p class="mission-coord" aria-hidden="true">SEC-05 · 07.9°S 159.8°E</p>
+          <p class="text-sm">Pengalaman kerja saya di luar kampus, sebagai crew di berbagai acara.</p>
+        </div>
       </div>
       <!-- Pengalaman dikelompokkan. Klik untuk membuka. Untuk menambah pengalaman: copy satu blok <article> di dalamnya. -->
       <details class="group/p border border-slate-800 bg-slate-800">
@@ -516,7 +632,7 @@
               <img src="pengalaman/danone.jpg" alt="Richky saat bertugas sebagai Event Floor di acara Danone" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
             </div>
             <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/01 · Event</p>
+              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Log 01 · Event</p>
               <h3 class="text-2xl font-semibold text-white">Event Floor</h3>
               <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Rapat Danone &amp; Mitra</p>
               <p class="text-sm leading-relaxed">Bertugas di area acara untuk memastikan jalannya rapat Danone bersama para mitranya berjalan lancar.</p>
@@ -527,7 +643,7 @@
               <img src="pengalaman/peluncuran-buku.jpg" alt="Richky saat bertugas sebagai Crew Konsumsi di acara peluncuran buku" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
             </div>
             <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/02 · Event</p>
+              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Log 02 · Event</p>
               <h3 class="text-2xl font-semibold text-white">Crew Konsumsi</h3>
               <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Peluncuran Buku Bahlil Lahadalia</p>
               <p class="text-sm leading-relaxed">Bertugas di bagian konsumsi pada acara peluncuran buku Bapak Bahlil Lahadalia.</p>
@@ -538,7 +654,7 @@
               <img src="pengalaman/aqua.jpg" alt="Richky bersama tim crew event Aqua di Stadion Pakansari" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
             </div>
             <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/03 · Event · Jul 2026</p>
+              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Log 03 · Event · Jul 2026</p>
               <h3 class="text-2xl font-semibold text-white">Crew Event Aqua</h3>
               <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Stadion Pakansari, Bogor</p>
               <p class="text-sm leading-relaxed">Bertugas sebagai crew event Aqua pada laga Timnas Indonesia vs Kamboja dan Indonesia vs Vietnam.</p>
@@ -549,7 +665,7 @@
               <img src="pengalaman/mizone.jpg" alt="Richky bersama crew games Mizone di Senayan Park" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
             </div>
             <div class="p-6 lg:p-8 flex flex-col gap-4 flex-1">
-              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">/04 · Event · Jul 2026</p>
+              <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Log 04 · Event · Jul 2026</p>
               <h3 class="text-2xl font-semibold text-white">Crew Games Mizone</h3>
               <p class="font-mono text-xs uppercase tracking-widest text-slate-400">Nobar Final Piala Dunia 2026 · Senayan Park</p>
               <p class="text-sm leading-relaxed">Bertugas sebagai crew bagian main games di booth Mizone saat nonton bareng final Piala Dunia.</p>
@@ -561,10 +677,15 @@
   </section>
 
   <!-- 6. Kontak -->
-  <section id="kontak" class="relative z-10 border-b border-slate-800 scroll-mt-20">
+  <section id="kontak" class="relative z-10 border-b border-slate-800 scroll-mt-20 overflow-hidden">
+    <svg class="orbit-deco hidden md:block -right-24 -bottom-48 w-[40rem] h-[40rem]" viewBox="0 0 600 600" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="300" cy="300" r="150" stroke-width="1"/>
+      <ellipse cx="300" cy="300" rx="285" ry="70" transform="rotate(-12 300 300)" stroke-width="1"/>
+      <ellipse cx="300" cy="300" rx="240" ry="56" transform="rotate(-12 300 300)" stroke-width="1" stroke-dasharray="2 7"/>
+    </svg>
     <div class="mx-auto max-w-[1600px] px-4 sm:px-8 py-24 lg:py-32 flex flex-col gap-12">
       <div>
-        <p class="font-mono text-xs uppercase tracking-widest"><span class="text-brand-accent">06</span> / Kontak</p>
+        <p class="mission-kicker mission-head"><b>06</b><span>/ Kontak</span><span class="mk-rule"></span><i>Communication Channel</i></p>
       </div>
       <div>
         <h2 class="font-extrabold uppercase leading-[0.9] tracking-tighter text-white text-5xl sm:text-7xl lg:text-8xl">Punya ide?<br><span class="text-stroke">Mari berdiskusi.</span></h2>
@@ -575,15 +696,15 @@
           </button>
         </div>
         <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-px bg-slate-800 border border-slate-800 max-w-4xl">
-          <a href="https://github.com/richkyrifadi-create" target="_blank" rel="noopener" class="group bg-brand-dark p-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+          <a href="https://github.com/richkyrifadi-create" target="_blank" rel="noopener" class="group glow-hover bg-brand-dark p-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
             <span><span class="block font-mono text-xs uppercase tracking-widest text-slate-500">GitHub</span><span class="text-white text-lg">richkyrifadi-create</span></span>
             <svg class="icon group-hover:text-brand-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition"><use href="#i-arrow-up-right"/></svg>
           </a>
-          <a href="https://www.instagram.com/rchk_y" target="_blank" rel="noopener" class="group bg-brand-dark p-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+          <a href="https://www.instagram.com/rchk_y" target="_blank" rel="noopener" class="group glow-hover bg-brand-dark p-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
             <span><span class="block font-mono text-xs uppercase tracking-widest text-slate-500">Instagram</span><span class="text-white text-lg">@rchk_y</span></span>
             <svg class="icon group-hover:text-brand-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition"><use href="#i-arrow-up-right"/></svg>
           </a>
-          <a href="https://www.tiktok.com/@rchk_y" target="_blank" rel="noopener" class="group bg-brand-dark p-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
+          <a href="https://www.tiktok.com/@rchk_y" target="_blank" rel="noopener" class="group glow-hover bg-brand-dark p-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors">
             <span><span class="block font-mono text-xs uppercase tracking-widest text-slate-500">TikTok</span><span class="text-white text-lg">@rchk_y</span></span>
             <svg class="icon group-hover:text-brand-accent group-hover:-translate-y-1 group-hover:translate-x-1 transition"><use href="#i-arrow-up-right"/></svg>
           </a>
@@ -607,7 +728,7 @@
     </nav>
     <div class="flex items-center gap-6">
       <a href="https://github.com/richkyrifadi-create" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest hover:text-brand-accent"><svg class="icon w-4 h-4"><use href="#i-github"/></svg>github.com/richkyrifadi-create</a>
-      <p class="font-mono text-xs text-slate-600">© 2026 Richky Rifadi</p>
+      <p class="font-mono text-xs text-slate-600">Transmission end · © 2026 Richky Rifadi</p>
     </div>
   </div>
 </footer>
@@ -617,50 +738,14 @@
   <svg class="icon"><use href="#i-arrow-up"/></svg>
 </a>
 
-<script>
-  // Menu
-  const menuContainer = document.getElementById('menuContainer');
-  const menuPanel = document.getElementById('menuPanel');
-  function openMenu() {
-    menuContainer.classList.remove('opacity-0', 'pointer-events-none');
-    menuPanel.classList.remove('-translate-x-full');
-    menuPanel.classList.add('translate-x-0');
-  }
-  function closeMenu() {
-    menuContainer.classList.add('opacity-0', 'pointer-events-none');
-    menuPanel.classList.add('-translate-x-full');
-    menuPanel.classList.remove('translate-x-0');
-  }
-  document.getElementById('menuToggle').addEventListener('click', openMenu);
-  document.getElementById('closeMenu').addEventListener('click', closeMenu);
-  document.getElementById('menuOverlay').addEventListener('click', closeMenu);
-  document.querySelectorAll('.menu-link').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-
-  // Back to top
-  const btt = document.getElementById('backToTop');
-  const onScroll = () => {
-    const show = window.scrollY > 300;
-    btt.classList.toggle('opacity-0', !show);
-    btt.classList.toggle('pointer-events-none', !show);
-    btt.classList.toggle('translate-y-4', !show);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Salin email
-  document.getElementById('copyMail').addEventListener('click', async e => {
-    const label = e.currentTarget.querySelector('span');
-    const mail = document.getElementById('mail');
-    try { await navigator.clipboard.writeText(mail.textContent); label.textContent = 'Tersalin'; }
-    catch { const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); label.textContent = 'Tekan Ctrl+C'; }
-    setTimeout(() => label.textContent = 'Salin email', 2000);
-  });
+<!-- Phase 4: scene 3D + transisi + navigasi (ES modules, tanpa build step) -->
+<script type="importmap">
+  { "imports": {
+      "three": "./js/vendor/three.module.min.js",
+      "three/addons/": "./js/vendor/addons/",
+      "gsap": "./js/vendor/gsap-core.module.min.js"
+  } }
 </script>
-
-<!-- Background animasi hero (Unicorn Studio) -->
-<script>
-  !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.34/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head||document.body).appendChild(i)}}();
-</script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

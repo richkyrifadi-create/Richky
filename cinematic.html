@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Titan Mission — Cinematic Phase 3 · Richky Rifadi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03060B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/saturn-scene.css">
+<link rel="stylesheet" href="css/cinematic.css">
+<script type="importmap">
+  { "imports": {
+      "three": "./js/vendor/three.module.min.js",
+      "three/addons/": "./js/vendor/addons/",
+      "gsap": "./js/vendor/gsap-core.module.min.js"
+  } }
+</script>
+</head>
+<body class="saturn-page">
+<main class="saturn-stage" id="stage" data-state="loading">
+  <div class="saturn-gl" id="gl"></div>
+  <!-- Kabut atmosfer Titan (2D) — menutupi perpindahan stage -->
+  <div class="cine-haze" id="haze" aria-hidden="true"></div>
+  <div class="saturn-vignette" aria-hidden="true"></div>
+  <div class="cine-letterbox" aria-hidden="true"></div>
+
+  <div class="saturn-ui">
+    <header class="ui-corner ui-tl">
+      <p class="ui-kicker"><span class="ui-dot" aria-hidden="true"></span>Titan Mission</p>
+      <p class="ui-sub">TES-01 · Titan Exploration Spacecraft</p>
+    </header>
+    <footer class="ui-corner ui-bl">
+      <p class="ui-mono ui-scene"><span class="ui-scene__num" id="sceneNum">01</span> / 07 &nbsp;·&nbsp; <span id="sceneName">Mission Departure</span></p>
+      <div class="ui-progress cine-progress" id="sceneBars" aria-hidden="true"></div>
+    </footer>
+  </div>
+
+  <!-- KONTROL UJI — hanya untuk prototype, bukan UI final portfolio -->
+  <section class="cine-test" aria-label="Kontrol pengujian animasi">
+    <p class="cine-test__label">Kontrol uji · prototype</p>
+    <div class="cine-test__row">
+      <button type="button" id="btnPlay">Pause</button>
+      <button type="button" id="btnReplay">Replay</button>
+      <input type="range" id="scrub" min="0" max="29" step="0.01" value="0" aria-label="Posisi waktu animasi">
+      <output id="clock" class="cine-test__clock">00.0s</output>
+    </div>
+  </section>
+
+  <div class="saturn-loader" aria-live="polite">
+    <span class="saturn-loader__bar"></span>
+    <span class="ui-mono">Menyiapkan misi</span>
+  </div>
+  <div class="saturn-fallback">
+    <img src="assets/saturn-fallback.jpg" alt="Saturnus dengan cincinnya dan Titan di kejauhan" loading="lazy">
+    <p class="ui-mono">Browser ini tidak mendukung WebGL — animasi tidak bisa ditampilkan.</p>
+  </div>
+</main>
+
+<script type="module">
+  import { bootCinematic } from './js/cinematic.js';
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), btnPlay = $('btnPlay'), scrub = $('scrub'), clock = $('clock');
+  const bars = $('sceneBars');
+  for (let i = 0; i < 7; i++) bars.appendChild(document.createElement('i'));
+  let scrubbing = false, lastScene = -1;
+
+  function onUpdate({ time, playing, scene }) {
+    btnPlay.textContent = playing ? 'Pause' : 'Play';
+    if (!scrubbing) scrub.value = time.toFixed(2);
+    clock.textContent = time.toFixed(1).padStart(4, '0') + 's';
+    if (scene.index !== lastScene) {
+      lastScene = scene.index;
+      $('sceneNum').textContent = String(scene.index + 1).padStart(2, '0');
+      $('sceneName').textContent = scene.label;
+      [...bars.children].forEach((b, i) => b.classList.toggle('is-active', i <= scene.index));
+    }
+  }
+
+  try {
+    const cine = await bootCinematic({
+      container: $('gl'), overlayEl: $('haze'), onUpdate,
+      onReady: () => requestAnimationFrame(() => { stage.dataset.state = 'ready'; }),
+    });
+    scrub.max = cine.duration;
+    btnPlay.addEventListener('click', () => (cine.playing ? cine.pause() : cine.play()));
+    $('btnReplay').addEventListener('click', () => cine.replay());
+    scrub.addEventListener('input', () => { scrubbing = true; cine.pause(); cine.seek(+scrub.value); });
+    scrub.addEventListener('change', () => { scrubbing = false; });
+    // Spasi = play/pause (kecuali saat fokus di tombol/slider, yang punya perilaku sendiri)
+    addEventListener('keydown', (e) => {
+      if (e.code !== 'Space' || e.target.closest?.('button, input')) return;
+      e.preventDefault();
+      cine.playing ? cine.pause() : cine.play();
+    });
+    window.cinematic = cine;
+  } catch (e) {
+    console.error('[Cinematic]', e);
+    stage.dataset.state = 'fallback';
+  }
+</script>
+</body>
+</html>
