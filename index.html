@@ -313,18 +313,22 @@
       </div>
       <!-- Tugas dikelompokkan per project. Klik project untuk membuka semua tugasnya. Untuk menambah tugas: copy satu blok <a> di dalam project. -->
       <div class="flex flex-col gap-6">
-        <!-- TaskMate: project kelompok (web app) -->
-        <article class="group flex flex-col md:flex-row overflow-hidden bg-brand-dark border border-slate-800">
-          <a href="https://taskmate.infinityfree.io" target="_blank" rel="noopener" class="block md:w-2/5 flex-none aspect-[4/3] md:aspect-auto overflow-hidden border-b md:border-b-0 md:border-r border-slate-800 bg-white/5">
-            <img src="projects/taskmate.jpg" alt="Tampilan dashboard TaskMate" width="1200" height="900" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-          </a>
-          <div class="p-6 lg:p-8 flex flex-col gap-5 flex-1">
-            <div class="flex justify-between items-start gap-4">
-              <div>
-                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Web App · Project Kelompok</p>
-                <h3 class="text-2xl font-semibold text-white mt-2">TaskMate</h3>
-              </div>
+        <!-- TaskMate: project kelompok (web app). Klik untuk membuka keterangan. -->
+        <details class="group/p border border-slate-800 bg-slate-800">
+          <summary class="list-none cursor-pointer bg-brand-dark hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row [&::-webkit-details-marker]:hidden">
+            <div class="sm:w-72 aspect-[16/9] sm:aspect-auto sm:h-48 overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5 flex-none">
+              <img src="projects/taskmate.jpg" alt="Tampilan dashboard TaskMate" loading="lazy" class="w-full h-full object-cover object-top">
             </div>
+            <div class="p-6 lg:p-8 flex flex-1 items-center justify-between gap-6">
+              <div class="flex flex-col gap-2">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-accent">Web App · Project Kelompok</p>
+                <h3 class="text-2xl sm:text-3xl font-semibold text-white">TaskMate</h3>
+                <p class="text-sm">Aplikasi web pengatur tugas kuliah.</p>
+              </div>
+              <span class="flex-none inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white"><span class="group-open/p:hidden">Lihat</span><span class="hidden group-open/p:inline">Tutup</span><svg class="icon w-4 h-4 transition-transform group-open/p:rotate-180"><use href="#i-arrow-down"/></svg></span>
+            </div>
+          </summary>
+          <div class="bg-brand-dark border-t border-slate-800 p-6 lg:p-8 flex flex-col gap-5">
             <p class="text-sm leading-relaxed">Aplikasi web untuk mencatat dan mengatur tugas kuliah, lengkap dengan deadline, pengingat, dan dashboard progres agar tidak ada tugas yang terlewat.</p>
             <div>
               <p class="font-mono text-[11px] uppercase tracking-widest text-slate-500 mb-2">Kontribusi saya</p>
@@ -341,12 +345,12 @@
             <ul class="flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider">
               <li class="border border-slate-800 px-2.5 py-1">PHP</li><li class="border border-slate-800 px-2.5 py-1">MySQL</li><li class="border border-slate-800 px-2.5 py-1">HTML</li><li class="border border-slate-800 px-2.5 py-1">CSS</li><li class="border border-slate-800 px-2.5 py-1">JavaScript</li>
             </ul>
-            <div class="mt-auto pt-2 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest">
+            <div class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest">
               <a href="https://taskmate.infinityfree.io" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-white hover:text-brand-accent transition-colors">Lihat live <svg class="icon w-4 h-4"><use href="#i-arrow-up-right"/></svg></a>
               <a href="https://github.com/Hiu-Terbang/TaskMate" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-brand-accent transition-colors">Kode <svg class="icon w-4 h-4"><use href="#i-github"/></svg></a>
             </div>
           </div>
-        </article>
+        </details>
         <details class="group/p border border-slate-800 bg-slate-800">
           <summary class="list-none cursor-pointer bg-brand-dark hover:bg-white/[0.03] transition-colors flex flex-col sm:flex-row [&::-webkit-details-marker]:hidden">
             <div class="sm:w-72 aspect-[16/9] sm:aspect-auto sm:h-48 overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-800 bg-white/5 flex-none">
