@@ -13,6 +13,7 @@ import { initPortfolioUI } from './portfolio/portfolio-ui.js';
 import { createLandingTransition, heroTracks, HERO_END, SKY_ANCHOR } from './transition/landing-transition.js';
 import { createSpaceAudio } from './audio/space-audio.js';
 import { T_SWITCH } from './animation/storyboard.js';
+import { CREW_START, CREW_END, CREW_SCENE, crewTracks, createCrewReveal } from './crew/crew-timeline.js';
 
 window.__portfolioBoot = true;           // memberi tahu pengaman di <head> bahwa JS berjalan
 
@@ -26,6 +27,9 @@ initNavigation();
 initPortfolioUI();
 
 const transition = createLandingTransition({ root, hero, captionNum: $('introNum'), captionName: $('introName') });
+// Scene Crew Exit: identity reveal (gambar konsep) + judul. Gambar diunduh di background.
+const crewReveal = createCrewReveal(document.querySelector('.crew-reveal'));
+const crewScene = (e) => (e.time >= CREW_START && e.time < CREW_END ? { ...e, scene: CREW_SCENE } : e);
 const intro = root.classList.contains('intro');
 let cine = null;
 
@@ -113,6 +117,7 @@ async function boot() {
     skipIntro();
   }, LOAD_TIMEOUT);
 
+  if (intro && !root.classList.contains('skipped')) crewReveal.load('assets/crew/crew-reveal.jpg');
   try {
     // import dinamis: kalau three.js gagal dimuat, portfolio tetap jalan
     const { bootCinematic } = await import('./cinematic.js');
@@ -121,13 +126,13 @@ async function boot() {
     cine = await bootCinematic({
       container: $('cosmos'),
       overlayEl: $('haze'),
-      extraTracks: [heroTracks],
+      extraTracks: [crewTracks, heroTracks],   // Crew Exit (29–39) lalu pullback ke hero
       endTime: HERO_END,
       startAt: started ? HERO_END : 0,
       autoplay: false,                   // diputar begitu aset minimum siap (canvas fade-in dari latar bintang)
       skyAnchor: SKY_ANCHOR,
       onProgress: (stage, info) => loader.set(stage, info),
-      onUpdate: (e) => transition.update(e),
+      onUpdate: (e) => { const ev = crewScene(e); transition.update(ev); crewReveal.apply(e.time); },
       onError: () => fail('render'),
     });
   } catch (err) {
@@ -139,6 +144,15 @@ async function boot() {
     return;
   }
   clearTimeout(slow);
+  // Airlock + astronot ditempel ke kapal; di-update di loop yang SAMA, setelah timeline
+  try {
+    const { createCrewExit } = await import('./crew/crew-exit.js');
+    const crew = createCrewExit({ ship: cine.ship, renderer: cine.world.renderer, surfaceScene: cine.surface.scene, camera: cine.world.camera });
+    cine.world.onFrame(({ time: fx }) => crew.update(cine.time, cine.state, fx));
+    crew.update(cine.time, cine.state);
+  } catch (err) {
+    console.warn('[Portfolio] scene astronot dilewati:', err);   // opening & portfolio tetap jalan
+  }
   root.classList.add('cine-ready');
   window.cinematic = cine;               // untuk debugging di console
   window.portfolioAudio = audio;

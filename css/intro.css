@@ -141,3 +141,44 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 
 /* Header transparan tidak boleh "menelan" klik tombol Skip selama opening */
 html.intro-lock #siteHeader { pointer-events: none; }
+
+/* ---------- Scene Crew Exit: identity reveal + judul film ---------- */
+.crew-reveal {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+  opacity: 0; visibility: hidden; background: transparent;
+}
+.crew-reveal img {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: none;
+  object-fit: cover; object-position: 50% 26%; transform-origin: 50% 26%; transform: scale(1.04);
+  filter: saturate(.92) contrast(1.03);
+}
+.crew-reveal.has-photo { background: var(--space-black); }
+.crew-reveal.has-photo img { display: block; }
+/* vinyet + gelap di bawah supaya judul terbaca, warna tetap hangat Titan */
+.crew-reveal::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 35%, transparent 45%, rgba(3, 6, 11, .55) 100%),
+    linear-gradient(0deg, rgba(3, 6, 11, .82) 0%, rgba(3, 6, 11, .35) 26%, transparent 48%);
+}
+.crew-title {
+  position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(6vh + clamp(28px, 7vh, 72px));
+  display: grid; justify-items: center; gap: .9rem; text-align: center; opacity: 0;
+}
+.crew-title__name {
+  font: 300 clamp(1.6rem, 4.2vw, 3.4rem)/1 Inter, system-ui, sans-serif; letter-spacing: .42em; text-indent: .42em;
+  text-transform: uppercase; color: var(--soft-white); text-shadow: 0 2px 24px rgba(3, 6, 11, .6);
+}
+.crew-title__sub {
+  display: inline-flex; align-items: center; gap: .9rem;
+  font: 400 clamp(.625rem, 1vw, .75rem)/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .38em; text-indent: .38em;
+  text-transform: uppercase; color: var(--saturn-gold);
+}
+.crew-title__sub::before, .crew-title__sub::after { content: ''; width: clamp(18px, 4vw, 48px); height: 1px; background: rgba(201, 166, 107, .6); }
+@media (max-aspect-ratio: 1/1) {
+  .crew-reveal img { object-position: 49% 22%; transform-origin: 49% 22%; }
+  .crew-title { bottom: calc(18px + 44px + 28px + env(safe-area-inset-bottom)); }
+  .crew-title__name { letter-spacing: .28em; text-indent: .28em; }
+}
+html:not(.intro) .crew-reveal { display: none; }
+.cine-ready .hero.is-cinema.crew-revealing .intro-caption { opacity: 0; transition: opacity .4s ease; }

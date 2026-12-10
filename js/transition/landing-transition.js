@@ -4,18 +4,18 @@
  * Tidak ada scene baru dan tidak ada reload. Transisi hanyalah LANJUTAN dari
  * timeline GSAP Phase 3:
  *
- *   0 ─────────── 29 dtk ──────────────── 33,4 dtk ──▶ (idle, scene tetap hidup)
- *   perjalanan     │ kamera pullback ke      │
- *   + pendaratan   │ komposisi hero          │ hero selesai
- *                  │ UI portfolio muncul bertahap (logo, navbar, judul, ...)
+ *   0 ──────── 29 dtk ───────── 39 dtk ──────────── 43,4 dtk ──▶ (idle, scene tetap hidup)
+ *   perjalanan   │ Crew Exit:         │ kamera pullback ke  │
+ *   + pendaratan │ astronot keluar    │ komposisi hero      │ hero selesai
+ *                │ (js/crew)          │ UI portfolio muncul bertahap (logo, navbar, judul, ...)
  *
  * - heroTracks()  : tween tambahan untuk state kamera (dipasang ke timeline yang sama)
  * - REVEAL        : jadwal kemunculan elemen HTML ber-atribut data-reveal
  * - createLandingTransition(): menerapkan jadwal itu dari jam timeline yang sama,
  *   jadi seek/replay/reduced-motion selalu konsisten.
  */
-export const HERO_START = 29;      // = DURATION Phase 3 (final landing composition)
-export const HERO_END = 33.4;      // kamera sampai di komposisi hero
+export const HERO_START = 39;      // = akhir scene Crew Exit (29 + 10 dtk)
+export const HERO_END = 43.4;      // kamera sampai di komposisi hero
 
 /**
  * Posisi Saturnus di langit Titan pada komposisi HERO (koordinat layar -1..1).
@@ -25,14 +25,14 @@ export const SKY_ANCHOR = { landscape: [0.5, 0.52], portrait: [0.6, 0.5] };
 
 /** Urutan reveal (detik timeline). Kunci = nilai atribut data-reveal di HTML. */
 export const REVEAL = [
-  ['brand', 29.7],   // logo / nama di navbar
-  ['nav', 30.2],     // link navbar
-  ['title', 30.6],   // nama besar
-  ['intro', 31.1],   // tagline + deskripsi
-  ['cta', 31.6],     // tombol
-  ['decor', 32.2],   // status & petunjuk scroll
+  ['brand', 39.7],   // logo / nama di navbar
+  ['nav', 40.2],     // link navbar
+  ['title', 40.6],   // nama besar
+  ['intro', 41.1],   // tagline + deskripsi
+  ['cta', 41.6],     // tombol
+  ['decor', 42.2],   // status & petunjuk scroll
 ];
-const UNLOCK_AT = 30.2;            // scroll halaman dibuka bersamaan dengan navbar
+const UNLOCK_AT = 40.2;            // scroll halaman dibuka bersamaan dengan navbar
 
 /** Kamera: pullback dari final landing -> komposisi hero (kapal di kanan) */
 export function heroTracks(tl, s) {
