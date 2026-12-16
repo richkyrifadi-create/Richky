@@ -135,6 +135,7 @@ export async function bootCinematic({
   const toTimeline = pacing ? (w) => Math.min(END, pacing.toTimeline(w)) : (w) => w;
   const toWall = pacing ? (t) => (t >= END ? Infinity : pacing.toWall(t)) : (t) => t;
   let clock = toWall(time);
+  if (pacing && time < END) time = toTimeline(clock);   // mulai di potongan pertama
   let ambient = time;                // jam efek ambient (goyang kamera, strobo, kabut): selalu kecepatan normal
   let playing = autoplay && !reduced && time < END;
   let idle = 0;                      // waktu "hidup" setelah timeline selesai (kabut tipis, lampu, handheld)
@@ -241,13 +242,14 @@ export async function bootCinematic({
     setActive(on) { if (on) world.start(); else world.stop(); },
     get active() { return world.running; },
     scenes: SCENES,
-    play() { if (time >= END) { time = 0; clock = 0; } idle = 0; playing = true; emit(); },
+    play() { if (time >= END) { clock = 0; time = toTimeline(0); } idle = 0; playing = true; emit(); },
     pause() { playing = false; emit(); },
-    replay() { time = 0; clock = 0; idle = 0; playing = true; emit(); },
+    replay() { clock = 0; time = toTimeline(0); idle = 0; playing = true; emit(); },
     seek(t) {
       idle = 0;
       time = Math.min(END, Math.max(0, typeof t === 'string' ? timeline.labels[t] ?? 0 : t));
       clock = toWall(time);
+      if (pacing && time < END) time = toTimeline(clock);
       emit();
       if (!world.running) world.renderOnce();
     },

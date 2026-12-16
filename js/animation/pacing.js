@@ -1,70 +1,51 @@
 /**
- * pacing.js — tempo putar opening (jam dinding -> jam timeline).
+ * pacing.js — "editing" opening di hero (jam nyata -> jam timeline).
  *
  * Koreografi Phase 3/4 tetap ditulis dalam "detik timeline" (0–33,4 dtk) di
- * storyboard.js, camera-sequence.js, dst. File ini hanya mengatur SEBERAPA CEPAT
- * timeline itu diputar: tiap shot dapat jatah waktu nyata sendiri, jadi shot
- * penting (Saturn reveal) tidak ikut terlalu ngebut, sementara transisi lain
- * dipadatkan. Kurva dibuat halus (monotone cubic) supaya tidak ada sentakan
- * kecepatan di batas antar shot.
+ * storyboard.js, camera-sequence.js, dst. Supaya opening jadi ±10 detik TANPA
+ * terasa seperti video dipercepat, kita tidak memutar semuanya lebih cepat.
+ * Kita memotong: hanya potongan terbaik tiap shot yang diputar, dengan
+ * kecepatan hampir normal (±1,3x), lalu hard cut ke potongan berikutnya,
+ * seperti trailer film.
  *
- * Ubah angka di INTRO_PACING untuk mempercepat/memperlambat opening.
+ * Ubah INTRO_CUTS untuk memilih potongan lain atau mengatur durasi.
  */
 
-/** [detik nyata, detik timeline] — titik batas antar shot */
-export const INTRO_PACING = [
-  [0.0, 0],      // Mission Departure
-  [1.2, 4],      // Deep Space Journey
-  [2.5, 9],      // Saturn Encounter (paling lama: momen utama)
-  [4.3, 13],     // Approaching Titan
-  [5.6, 17],     // Atmospheric Descent (pindah ke permukaan Titan)
-  [6.8, 21],     // Landing on Titan
-  [8.2, 25],     // Titan Surface
-  [8.8, 29],     // pullback kamera + UI portfolio muncul
-  [10.0, 33.4],  // hero selesai
+/** [from, to] dalam detik timeline, wall = lama diputar (detik nyata) */
+export const INTRO_CUTS = [
+  { from: 5.0, to: 7.0, wall: 1.6 },     // kapal melaju, Saturnus di depan
+  { from: 9.6, to: 12.6, wall: 2.3 },    // Saturn reveal (wide)
+  { from: 14.6, to: 17.6, wall: 2.3 },   // menuju Titan -> tembus kabut atmosfer
+  { from: 20.6, to: 23.6, wall: 2.3 },   // mendarat (touchdown 22,6)
+  { from: 31.0, to: 33.4, wall: 1.8 },   // pullback kamera + UI portfolio muncul
 ];
 
 /**
- * @param {Array<[number, number]>} keys titik [nyata, timeline], naik monoton
+ * @param {Array<{from:number,to:number,wall:number}>} cuts urut naik, tidak tumpang tindih
  * @returns {{ duration: number, end: number, toTimeline(w:number):number, toWall(t:number):number }}
  */
-export function createPacing(keys) {
-  const n = keys.length;
-  const x = keys.map((k) => k[0]);
-  const y = keys.map((k) => k[1]);
-  const d = [];
-  for (let i = 0; i < n - 1; i++) d.push((y[i + 1] - y[i]) / (x[i + 1] - x[i]));
-  // Fritsch–Carlson: tangen yang menjaga kurva tetap monoton (waktu tidak pernah mundur)
-  const m = new Array(n);
-  m[0] = d[0];
-  m[n - 1] = d[n - 2];
-  for (let i = 1; i < n - 1; i++) {
-    if (d[i - 1] * d[i] <= 0) { m[i] = 0; continue; }
-    const h0 = x[i] - x[i - 1], h1 = x[i + 1] - x[i];
-    const w1 = 2 * h1 + h0, w2 = h1 + 2 * h0;
-    m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
-  }
+export function createPacing(cuts) {
+  const segs = [];
+  let w = 0;
+  for (const c of cuts) { segs.push({ ...c, w0: w, w1: w + c.wall }); w += c.wall; }
+  const last = segs[segs.length - 1];
 
-  function toTimeline(w) {
-    if (w <= x[0]) return y[0];
-    if (w >= x[n - 1]) return y[n - 1];
-    let i = 0;
-    while (w > x[i + 1]) i++;
-    const h = x[i + 1] - x[i];
-    const s = (w - x[i]) / h, s2 = s * s, s3 = s2 * s;
-    return (2 * s3 - 3 * s2 + 1) * y[i] + (s3 - 2 * s2 + s) * h * m[i] + (-2 * s3 + 3 * s2) * y[i + 1] + (s3 - s2) * h * m[i + 1];
-  }
-
-  function toWall(t) {
-    if (t <= y[0]) return x[0];
-    if (t >= y[n - 1]) return x[n - 1];
-    let lo = x[0], hi = x[n - 1];
-    for (let k = 0; k < 40; k++) {
-      const mid = (lo + hi) / 2;
-      if (toTimeline(mid) < t) lo = mid; else hi = mid;
+  function toTimeline(wall) {
+    if (wall <= 0) return segs[0].from;
+    for (const s of segs) {
+      if (wall < s.w1) return s.from + ((wall - s.w0) / s.wall) * (s.to - s.from);
     }
-    return (lo + hi) / 2;
+    return last.to;
   }
 
-  return { duration: x[n - 1], end: y[n - 1], toTimeline, toWall };
+  /** detik timeline -> detik nyata (dipakai seek). Di luar potongan: lompat ke potongan berikutnya. */
+  function toWall(t) {
+    for (const s of segs) {
+      if (t < s.from) return s.w0;
+      if (t < s.to) return s.w0 + ((t - s.from) / (s.to - s.from)) * s.wall;
+    }
+    return last.w1;
+  }
+
+  return { duration: last.w1, end: last.to, toTimeline, toWall };
 }
