@@ -51,6 +51,7 @@
     var deepLink = location.hash && location.hash !== '#home' && location.hash !== '#hero';
     if (!gl) d.classList.add('no-webgl');
     else if (!reduced && !deepLink) d.classList.add('intro', 'intro-lock');
+    window.__INTRO_PROFILE = 'short';   // opening 10 detik (js/animation/short-tracks.js)
     // Pengaman terakhir: kalau js/main.js sama sekali tidak jalan (mis. browser
     // terlalu lama / file gagal dimuat), jangan biarkan portfolio tertutup.
     setTimeout(function () {
@@ -166,7 +167,7 @@
     <div id="haze" class="cine-haze" aria-hidden="true"></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="intro-chrome" aria-hidden="true">
-      <p class="intro-caption"><span>Titan Mission</span><b id="introNum">01</b><span>/ 07 ·</span><span id="introName">Mission Departure</span></p>
+      <p class="intro-caption"><span>Titan Mission</span><b id="introNum">01</b><span>/ 04 ·</span><span id="introName">Deep Space Journey</span></p>
     </div>
     <div class="skip-veil" aria-hidden="true"></div>
 

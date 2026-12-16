@@ -10,7 +10,8 @@
  * tidak ada konflik GSAP vs render loop, dan play/pause/replay/scrub mudah.
  */
 import { gsap } from 'gsap';
-import { SCENES, DURATION } from './storyboard.js';
+import { SCENES, DURATION, SHORT } from './storyboard.js';
+import { shortTracks } from './short-tracks.js';
 import { cameraTracks } from './camera-sequence.js';
 import { engineTracks } from './engine-effects.js';
 import { gearTracks } from './landing-gear.js';
@@ -36,11 +37,15 @@ export function createState() {
 
 export function createCinematicTimeline(state) {
   const tl = gsap.timeline({ paused: true, defaults: { overwrite: false } });
-  cameraTracks(tl, state);
-  engineTracks(tl, state);
-  gearTracks(tl, state);
-  atmosphereTracks(tl, state);
-  landingTracks(tl, state);
+  if (SHORT) {
+    shortTracks(tl, state);              // opening 10 detik (hero index.html)
+  } else {
+    cameraTracks(tl, state);
+    engineTracks(tl, state);
+    gearTracks(tl, state);
+    atmosphereTracks(tl, state);
+    landingTracks(tl, state);
+  }
   // label per scene -> bisa lompat: tl.seek('landing')
   for (const sc of SCENES) tl.addLabel(sc.id, sc.start);
   // pastikan panjang timeline = DURATION (final scene diam di akhir)
