@@ -13,9 +13,13 @@
  * - REVEAL        : jadwal kemunculan elemen HTML ber-atribut data-reveal
  * - createLandingTransition(): menerapkan jadwal itu dari jam timeline yang sama,
  *   jadi seek/replay/reduced-motion selalu konsisten.
+ *
+ * Versi short (index.html, 10 dtk): pendaratan selesai 8,4 dtk, hero selesai 10 dtk.
  */
-export const HERO_START = 29;      // = DURATION Phase 3 (final landing composition)
-export const HERO_END = 33.4;      // kamera sampai di komposisi hero
+import { DURATION, SHORT } from '../animation/storyboard.js';
+
+export const HERO_START = DURATION;              // = akhir pendaratan (29 penuh / 8,4 short)
+export const HERO_END = SHORT ? 10 : 33.4;       // kamera sampai di komposisi hero
 
 /**
  * Posisi Saturnus di langit Titan pada komposisi HERO (koordinat layar -1..1).
@@ -24,7 +28,9 @@ export const HERO_END = 33.4;      // kamera sampai di komposisi hero
 export const SKY_ANCHOR = { landscape: [0.5, 0.52], portrait: [0.6, 0.5] };
 
 /** Urutan reveal (detik timeline). Kunci = nilai atribut data-reveal di HTML. */
-export const REVEAL = [
+export const REVEAL = SHORT ? [
+  ['brand', 8.7], ['nav', 8.95], ['title', 9.1], ['intro', 9.35], ['cta', 9.6], ['decor', 9.85],
+] : [
   ['brand', 29.7],   // logo / nama di navbar
   ['nav', 30.2],     // link navbar
   ['title', 30.6],   // nama besar
@@ -32,7 +38,7 @@ export const REVEAL = [
   ['cta', 31.6],     // tombol
   ['decor', 32.2],   // status & petunjuk scroll
 ];
-const UNLOCK_AT = 30.2;            // scroll halaman dibuka bersamaan dengan navbar
+const UNLOCK_AT = REVEAL[1][1];    // scroll halaman dibuka bersamaan dengan navbar
 
 /** Kamera: pullback dari final landing -> komposisi hero (kapal di kanan) */
 export function heroTracks(tl, s) {
@@ -43,7 +49,7 @@ export function heroTracks(tl, s) {
     duration: HERO_END - HERO_START, ease: 'power2.inOut',
   }, HERO_START);
   // atmosfer tetap hidup tapi tipis supaya teks terbaca
-  tl.to(s, { drift: 0.6, hazeParticles: 0.18, duration: 3, ease: 'sine.inOut' }, HERO_START + 0.5);
+  tl.to(s, { drift: 0.6, hazeParticles: 0.18, duration: SHORT ? 1.5 : 3, ease: 'sine.inOut' }, HERO_START + (SHORT ? 0.2 : 0.5));
 }
 
 /**
