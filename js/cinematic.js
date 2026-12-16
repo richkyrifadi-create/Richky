@@ -38,11 +38,12 @@ const DEG = Math.PI / 180;
  * @param {Function} [o.onProgress] (stage, { loaded, total }) progres loading yang NYATA:
  *                                   'space' | 'saturn' (tekstur) | 'ship' (tekstur) | 'mission' | 'done'
  * @param {Function} [o.onError]    error saat render / WebGL context hilang (dipanggil sekali)
+ * @param {object}   [o.pacing]     createPacing(): tempo putar (jam nyata -> jam timeline). Default 1:1
  */
 export async function bootCinematic({
   container, overlayEl, onUpdate, onReady,
   extraTracks = [], endTime = DURATION, startAt = null, skyAnchor = null,
-  autoplay = true, onProgress, onError,
+  autoplay = true, onProgress, onError, pacing = null,
 }) {
   const report = (stage, info = {}) => onProgress?.(stage, info);
   // beri browser kesempatan menggambar status loading di antara langkah berat
@@ -130,6 +131,11 @@ export async function bootCinematic({
   /* ---- Playback ---- */
   // reduced motion: mulai diam di komposisi akhir
   let time = Math.min(END, Math.max(0, startAt ?? (reduced ? END : 0)));
+  // jam nyata playback. Timeline = pacing(clock); tanpa pacing, 1:1.
+  const toTimeline = pacing ? (w) => Math.min(END, pacing.toTimeline(w)) : (w) => w;
+  const toWall = pacing ? (t) => (t >= END ? Infinity : pacing.toWall(t)) : (t) => t;
+  let clock = toWall(time);
+  let ambient = time;                // jam efek ambient (goyang kamera, strobo, kabut): selalu kecepatan normal
   let playing = autoplay && !reduced && time < END;
   let idle = 0;                      // waktu "hidup" setelah timeline selesai (kabut tipis, lampu, handheld)
   let stage = 'space';
@@ -169,13 +175,16 @@ export async function bootCinematic({
   });
 
   function step({ dt }) {
+    const d = Math.max(0, dt);       // frame pertama rAF bisa memberi dt negatif
     if (playing) {
-      time = Math.min(END, time + Math.max(0, dt));   // frame pertama rAF bisa memberi dt negatif
+      clock += d;
+      ambient += d;
+      time = Math.min(END, toTimeline(clock));
       if (time >= END) { playing = false; onUpdate?.({ time, playing, scene: sceneAt(time), ended: true }); }
     } else if (time >= END && !reduced) {
-      idle += Math.max(0, dt);
+      idle += d;
     }
-    const fx = time + idle;          // jam untuk efek ambient (tidak memengaruhi timeline)
+    const fx = (pacing ? ambient : time) + idle;   // jam untuk efek ambient (tidak memengaruhi timeline)
     placeSkySaturn();
     timeline.time(time, false);
 
@@ -200,7 +209,7 @@ export async function bootCinematic({
       time: fx, reduced, shake: shakeAt(time, state), heightAt: stage === 'surface' ? surface.heightAt : null,
     });
 
-    engines.update(time, state, info.scale, stage);
+    engines.update(fx, state, info.scale, stage);
     // lampu navigasi: amber menyala tetap, putih berkedip (strobe)
     const [amber, white] = ship.parts.navigationLights.userData.spriteMaterials;
     const strobe = (fx % 1.6) < 0.09 ? 1 : 0.15;
@@ -232,10 +241,18 @@ export async function bootCinematic({
     setActive(on) { if (on) world.start(); else world.stop(); },
     get active() { return world.running; },
     scenes: SCENES,
-    play() { if (time >= END) time = 0; idle = 0; playing = true; emit(); },
+    play() { if (time >= END) { time = 0; clock = 0; } idle = 0; playing = true; emit(); },
     pause() { playing = false; emit(); },
-    replay() { time = 0; idle = 0; playing = true; emit(); },
-    seek(t) { idle = 0; time = Math.min(END, Math.max(0, typeof t === 'string' ? timeline.labels[t] ?? 0 : t)); emit(); if (!world.running) world.renderOnce(); },
+    replay() { time = 0; clock = 0; idle = 0; playing = true; emit(); },
+    seek(t) {
+      idle = 0;
+      time = Math.min(END, Math.max(0, typeof t === 'string' ? timeline.labels[t] ?? 0 : t));
+      clock = toWall(time);
+      emit();
+      if (!world.running) world.renderOnce();
+    },
+    /** lama opening dalam detik nyata */
+    get wallDuration() { return pacing ? pacing.duration : END; },
     /**
      * Posisi kamera final -> titik awal Phase 4 (transisi ke hero portfolio).
      * Koordinat dalam stage permukaan Titan (meter).

@@ -133,7 +133,7 @@ export function createSpaceAudio() {
       const windLevel = stage === 'surface' ? 0.35 + 0.4 * (state.drift || 0) : (state.haze || 0) * 0.6;
       g.wind.gain.setTargetAtTime(windLevel, now, 0.5);
       // dentum hanya saat timeline benar-benar MELEWATI touchdown (bukan saat seek/skip)
-      if (lastTime < T_TOUCHDOWN && time >= T_TOUCHDOWN && time - lastTime < 0.25) impact();
+      if (lastTime < T_TOUCHDOWN && time >= T_TOUCHDOWN && time - lastTime < 0.8) impact();
       lastTime = time;
     },
     /** dipanggil saat skip: jangan sampai dentum/mesin "nyangkut" */

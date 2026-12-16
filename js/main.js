@@ -13,6 +13,7 @@ import { initPortfolioUI } from './portfolio/portfolio-ui.js';
 import { createLandingTransition, heroTracks, HERO_END, SKY_ANCHOR } from './transition/landing-transition.js';
 import { createSpaceAudio } from './audio/space-audio.js';
 import { T_SWITCH } from './animation/storyboard.js';
+import { createPacing, INTRO_PACING } from './animation/pacing.js';
 
 window.__portfolioBoot = true;           // memberi tahu pengaman di <head> bahwa JS berjalan
 
@@ -124,7 +125,8 @@ async function boot() {
       extraTracks: [heroTracks],
       endTime: HERO_END,
       startAt: started ? HERO_END : 0,
-      autoplay: false,                   // diputar begitu aset minimum siap (canvas fade-in dari latar bintang)
+      autoplay: false,
+      pacing: createPacing(INTRO_PACING), // opening ±10 detik (koreografi tetap, diputar lebih cepat)                   // diputar begitu aset minimum siap (canvas fade-in dari latar bintang)
       skyAnchor: SKY_ANCHOR,
       onProgress: (stage, info) => loader.set(stage, info),
       onUpdate: (e) => transition.update(e),

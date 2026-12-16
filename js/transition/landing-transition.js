@@ -5,6 +5,7 @@
  * timeline GSAP Phase 3:
  *
  *   0 ─────────── 29 dtk ──────────────── 33,4 dtk ──▶ (idle, scene tetap hidup)
+ *   (detik TIMELINE. Di index.html diputar ±10 detik nyata lewat animation/pacing.js)
  *   perjalanan     │ kamera pullback ke      │
  *   + pendaratan   │ komposisi hero          │ hero selesai
  *                  │ UI portfolio muncul bertahap (logo, navbar, judul, ...)
